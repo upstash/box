@@ -1,4 +1,5 @@
 import { describe, expectTypeOf, it } from "vitest";
+import { Box } from "../client.js";
 import {
   Agent,
   type AgentConfig,
@@ -28,5 +29,17 @@ describe("Gemini harness (type level)", () => {
     // @ts-expect-error effort levels are low, medium, high, xhigh and max
     const bad: GeminiAgentOptions = { effort: "ultra" };
     void bad;
+    // @ts-expect-error mode is not a Gemini option: runs approve every tool call
+    const withMode: GeminiAgentOptions = { mode: "plan" };
+    void withMode;
+  });
+
+  it("passes the exported options type to a box from Box.create", async () => {
+    const box = await Box.create({
+      agent: { harness: Agent.Gemini, model: GeminiModel.Gemini_4_Neon },
+    });
+    const options: GeminiAgentOptions = { effort: "low" };
+    await box.agent.run({ prompt: "Hello", options });
+    await box.agent.stream({ prompt: "Hello", options });
   });
 });

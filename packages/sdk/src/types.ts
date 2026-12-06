@@ -560,13 +560,16 @@ export type CursorAgentOptions = Record<string, unknown>;
 
 /**
  * SDK-specific options forwarded to the Gemini agent.
+ *
+ * Runs are unattended, so the harness approves every tool call.
+ *
+ * A type alias rather than an interface, so it is assignable to the
+ * `Record<string, unknown>` options of a box whose harness type is unknown.
  */
-export interface GeminiAgentOptions {
+export type GeminiAgentOptions = {
   /** Thinking depth */
   effort?: "low" | "medium" | "high" | "xhigh" | "max";
-  /** Permission mode. Runs approve every tool call when omitted. */
-  mode?: "accept-edits" | "auto" | "plan";
-}
+};
 
 /**
  * Resolves the correct agent options type based on the provider.

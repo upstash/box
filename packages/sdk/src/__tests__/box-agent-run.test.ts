@@ -656,11 +656,11 @@ describe("box.agent.run", () => {
       ]),
     );
 
-    await box.agent.run({ prompt: "test", options: { effort: "xhigh", mode: "plan" } });
+    await box.agent.run({ prompt: "test", options: { effort: "xhigh" } });
 
     const [, runCall] = fetchMock.mock.calls;
     const body = JSON.parse(runCall[1].body as string);
-    expect(body.agent_options).toEqual({ effort: "xhigh", mode: "plan" });
+    expect(body.agent_options).toEqual({ effort: "xhigh" });
   });
 
   it("does not send agent_options when not provided", async () => {

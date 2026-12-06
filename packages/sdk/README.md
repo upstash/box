@@ -456,7 +456,7 @@ The preferred field in agent config is `harness`, and it is required. Deprecated
 
 ### Gemini
 
-The Gemini harness runs Google's Antigravity CLI with your Google AI Studio (Gemini API) key. Run options: `effort` (`low`, `medium`, `high`, `xhigh`, `max`) and `mode` (`accept-edits`, `auto`, `plan`).
+The Gemini harness runs Google's Antigravity CLI with your Google AI Studio (Gemini API) key. Run option: `effort` (`low`, `medium`, `high`, `xhigh`, `max`). Runs are unattended, so the harness approves every tool call.
 
 | Enum                            | Value                      |
 | ------------------------------- | -------------------------- |

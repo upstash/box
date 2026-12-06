@@ -483,10 +483,9 @@ class OpenCodeAgentOptions(TypedDict, total=False):
 CursorAgentOptions = Dict[str, Any]
 
 
+# Runs are unattended, so the Gemini harness approves every tool call.
 class GeminiAgentOptions(TypedDict, total=False):
     effort: Literal["low", "medium", "high", "xhigh", "max"]
-    # Permission mode. Runs approve every tool call when omitted.
-    mode: Literal["accept-edits", "auto", "plan"]
 
 
 # Union of the known per-harness option shapes plus a raw-dict escape hatch (the

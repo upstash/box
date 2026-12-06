@@ -7,9 +7,9 @@ All notable changes to `upstash-box` (Python) are documented here.
 - Add the Gemini harness (``Agent.GEMINI``), which runs Google's Gemini models
   through the Antigravity CLI with your Google AI Studio (Gemini API) key.
   ``GeminiModel`` holds the ``google/`` model IDs (Gemini 4 Carbon, Neon and
-  Hydrogen, Gemini 3.8, 3.7 and 3.6 Flash, and Gemini 3.1 Pro), ``infer_default_provider`` maps
-  ``google/`` models to ``Agent.GEMINI``, and ``GeminiAgentOptions`` types the
-  ``effort`` and ``mode`` run options. Mirrors `@upstash/box`.
+  Hydrogen, Gemini 3.8, 3.7 and 3.6 Flash, and Gemini 3.1 Pro),
+  ``infer_default_provider`` maps ``google/`` models to ``Agent.GEMINI``, and
+  ``GeminiAgentOptions`` types the ``effort`` run option. Mirrors `@upstash/box`.
 
 ## 0.4.1
 

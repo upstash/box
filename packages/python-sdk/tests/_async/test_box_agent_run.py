@@ -296,8 +296,8 @@ async def test_gemini_agent_options_passthrough():
             ]
         )
     )
-    await box.agent.run(prompt="test", options={"effort": "xhigh", "mode": "plan"})
-    assert last_json_body(route)["agent_options"] == {"effort": "xhigh", "mode": "plan"}
+    await box.agent.run(prompt="test", options={"effort": "xhigh"})
+    assert last_json_body(route)["agent_options"] == {"effort": "xhigh"}
 
 
 @respx.mock
