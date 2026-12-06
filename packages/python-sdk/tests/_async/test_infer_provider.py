@@ -29,6 +29,15 @@ def test_cursor_prefix():
     assert infer_default_provider("cursor/composer-2.5") == Agent.CURSOR
 
 
+def test_google_prefix():
+    assert infer_default_provider("google/gemini-4-neon") == Agent.GEMINI
+
+
+def test_gemini_through_gateways_keeps_the_gateway_harness():
+    assert infer_default_provider("openrouter/google/gemini-4-neon") == Agent.CLAUDE_CODE
+    assert infer_default_provider("vercel/google/gemini-4-neon") == Agent.CLAUDE_CODE
+
+
 def test_custom_prefix():
     assert infer_default_provider("custom/demo") == Agent.CUSTOM
 

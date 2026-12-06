@@ -56,6 +56,7 @@ describe("box run", () => {
     ["claude-code", "max", { effort: "max" }],
     ["codex", "minimal", { modelReasoningEffort: "minimal" }],
     ["opencode", "low", { reasoningEffort: "low" }],
+    ["gemini", "xhigh", { effort: "xhigh" }],
   ])("maps --effort to the %s option", async (harness, effort, options) => {
     const stream = boxStreaming(
       [{ type: "finish", output: "ok", sessionId: "s", usage: {} }],

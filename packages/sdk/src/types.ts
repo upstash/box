@@ -37,6 +37,7 @@ export enum Agent {
   Codex = "codex",
   OpenCode = "opencode",
   Cursor = "cursor",
+  Gemini = "gemini",
   Custom = "custom",
 }
 
@@ -331,6 +332,21 @@ export enum CursorModel {
   Kimi_K2_5 = "cursor/kimi-k2.5",
 }
 
+/**
+ * Gemini model identifiers for the Gemini harness (Google's Antigravity CLI).
+ * Runs use your Google AI Studio (Gemini API) key. The harness runs only the
+ * models the Antigravity CLI knows, so models such as Flash-Lite are not listed.
+ */
+export enum GeminiModel {
+  Gemini_4_Carbon = "google/gemini-4-carbon",
+  Gemini_4_Neon = "google/gemini-4-neon",
+  Gemini_4_Hydrogen = "google/gemini-4-hydrogen",
+  Gemini_3_8_Flash = "google/gemini-3.8-flash",
+  Gemini_3_7_Flash = "google/gemini-3.7-flash",
+  Gemini_3_6_Flash = "google/gemini-3.6-flash",
+  Gemini_3_1_Pro = "google/gemini-3.1-pro",
+}
+
 export enum BoxApiKey {
   /**
    * @deprecated Upstash no longer provides model keys. The server now treats this
@@ -396,6 +412,7 @@ type HarnessConfig =
       runner?: never;
     }
   | { harness: Agent.Cursor; model: CursorModel; provider?: never; runner?: never }
+  | { harness: Agent.Gemini; model: GeminiModel; provider?: never; runner?: never }
   | { harness: string; model: string; provider?: never; runner?: never }
   | {
       /** @deprecated Use `harness` instead. */
@@ -427,6 +444,13 @@ type HarnessConfig =
     }
   | {
       /** @deprecated Use `harness` instead. */
+      provider: Agent.Gemini;
+      model: GeminiModel;
+      harness?: never;
+      runner?: never;
+    }
+  | {
+      /** @deprecated Use `harness` instead. */
       provider: string;
       model: string;
       harness?: never;
@@ -442,7 +466,8 @@ type HarnessConfig =
         | OpenRouterModel
         | VercelModel
         | NeonModel
-        | CursorModel;
+        | CursorModel
+        | GeminiModel;
       harness?: never;
       provider?: never;
     }
@@ -534,6 +559,16 @@ export interface OpenCodeAgentOptions {
 export type CursorAgentOptions = Record<string, unknown>;
 
 /**
+ * SDK-specific options forwarded to the Gemini agent.
+ */
+export interface GeminiAgentOptions {
+  /** Thinking depth */
+  effort?: "low" | "medium" | "high" | "xhigh" | "max";
+  /** Permission mode. Runs approve every tool call when omitted. */
+  mode?: "accept-edits" | "auto" | "plan";
+}
+
+/**
  * Resolves the correct agent options type based on the provider.
  */
 export type AgentOptions<TProvider = unknown> = TProvider extends Agent.ClaudeCode
@@ -544,7 +579,9 @@ export type AgentOptions<TProvider = unknown> = TProvider extends Agent.ClaudeCo
       ? OpenCodeAgentOptions
       : TProvider extends Agent.Cursor
         ? CursorAgentOptions
-        : Record<string, unknown>;
+        : TProvider extends Agent.Gemini
+          ? GeminiAgentOptions
+          : Record<string, unknown>;
 
 /**
  * Network access policy for a box.

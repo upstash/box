@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   ClaudeCode,
   CursorModel,
+  GeminiModel,
   NeonModel,
   OpenAICodex,
   OpenCodeModel,
@@ -132,5 +133,22 @@ describe("Neon AI Gateway model identifiers", () => {
       expect(value.startsWith("neon/")).toBe(true);
       expect(value.slice("neon/".length)).not.toContain("/");
     }
+  });
+});
+
+describe("Gemini model identifiers", () => {
+  it.each([
+    ["Gemini 4 Carbon", GeminiModel.Gemini_4_Carbon, "google/gemini-4-carbon"],
+    ["Gemini 4 Neon", GeminiModel.Gemini_4_Neon, "google/gemini-4-neon"],
+    ["Gemini 4 Hydrogen", GeminiModel.Gemini_4_Hydrogen, "google/gemini-4-hydrogen"],
+    ["Gemini 3.8 Flash", GeminiModel.Gemini_3_8_Flash, "google/gemini-3.8-flash"],
+    ["Gemini 3.7 Flash", GeminiModel.Gemini_3_7_Flash, "google/gemini-3.7-flash"],
+    ["Gemini 3.1 Pro", GeminiModel.Gemini_3_1_Pro, "google/gemini-3.1-pro"],
+  ])("exposes %s", (_name, model, expected) => {
+    expect(model).toBe(expected);
+  });
+
+  it("uses the google/ prefix for every model", () => {
+    for (const model of Object.values(GeminiModel)) expect(model).toMatch(/^google\/gemini-/);
   });
 });

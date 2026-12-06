@@ -7,6 +7,7 @@ from upstash_box import (
     CursorModel,
     FinishChunk,
     FinishUsage,
+    GeminiModel,
     NeonModel,
     OpenAICodex,
     OpenCodeModel,
@@ -190,3 +191,13 @@ def test_run_cost_defaults():
     cost = RunCost()
     assert cost.input_tokens == 0
     assert cost.total_usd == 0
+
+
+def test_gemini_model_identifiers():
+    assert GeminiModel.GEMINI_4_CARBON.value == "google/gemini-4-carbon"
+    assert GeminiModel.GEMINI_4_NEON.value == "google/gemini-4-neon"
+    assert GeminiModel.GEMINI_4_HYDROGEN.value == "google/gemini-4-hydrogen"
+    assert GeminiModel.GEMINI_3_8_FLASH.value == "google/gemini-3.8-flash"
+    assert GeminiModel.GEMINI_3_7_FLASH.value == "google/gemini-3.7-flash"
+    assert GeminiModel.GEMINI_3_1_PRO.value == "google/gemini-3.1-pro"
+    assert all(m.value.startswith("google/gemini-") for m in GeminiModel)

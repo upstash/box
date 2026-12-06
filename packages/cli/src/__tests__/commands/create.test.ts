@@ -155,6 +155,23 @@ describe("createCommand", () => {
     expect(exitSpy).not.toHaveBeenCalled();
   });
 
+  it("creates a Gemini box", async () => {
+    vi.mocked(Box.create).mockResolvedValueOnce({ id: "box-1" } as any);
+
+    await createCommand({
+      token: "key",
+      agentModel: "google/gemini-4-neon",
+      agentHarness: "gemini",
+      agentApiKey: "AIza-key",
+    });
+
+    expect(Box.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        agent: { harness: "gemini", model: "google/gemini-4-neon", apiKey: "AIza-key" },
+      }),
+    );
+  });
+
   it("rejects an unknown harness", async () => {
     await expect(
       createCommand({ token: "key", agentModel: "model", agentHarness: "nonesuch" }),

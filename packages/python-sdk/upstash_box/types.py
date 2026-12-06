@@ -43,6 +43,7 @@ class Agent(str, Enum):
     CODEX = "codex"
     OPEN_CODE = "opencode"
     CURSOR = "cursor"
+    GEMINI = "gemini"
     CUSTOM = "custom"
 
 
@@ -313,6 +314,22 @@ class CursorModel(str, Enum):
     KIMI_K2_5 = "cursor/kimi-k2.5"
 
 
+class GeminiModel(str, Enum):
+    """Gemini model identifiers for the Gemini harness (Google's Antigravity CLI).
+
+    Runs use your Google AI Studio (Gemini API) key. The harness runs only the
+    models the Antigravity CLI knows, so models such as Flash-Lite are not listed.
+    """
+
+    GEMINI_4_CARBON = "google/gemini-4-carbon"
+    GEMINI_4_NEON = "google/gemini-4-neon"
+    GEMINI_4_HYDROGEN = "google/gemini-4-hydrogen"
+    GEMINI_3_8_FLASH = "google/gemini-3.8-flash"
+    GEMINI_3_7_FLASH = "google/gemini-3.7-flash"
+    GEMINI_3_6_FLASH = "google/gemini-3.6-flash"
+    GEMINI_3_1_PRO = "google/gemini-3.1-pro"
+
+
 class BoxApiKey(str, Enum):
     """LLM API key selection.
 
@@ -466,6 +483,12 @@ class OpenCodeAgentOptions(TypedDict, total=False):
 CursorAgentOptions = Dict[str, Any]
 
 
+class GeminiAgentOptions(TypedDict, total=False):
+    effort: Literal["low", "medium", "high", "xhigh", "max"]
+    # Permission mode. Runs approve every tool call when omitted.
+    mode: Literal["accept-edits", "auto", "plan"]
+
+
 # Union of the known per-harness option shapes plus a raw-dict escape hatch (the
 # options are forwarded verbatim, so arbitrary keys remain allowed). Note: unlike
 # the JS `AgentOptions<TProvider>` generic, Python does not resolve options by
@@ -474,6 +497,7 @@ AgentOptions = Union[
     ClaudeCodeAgentOptions,
     CodexAgentOptions,
     OpenCodeAgentOptions,
+    GeminiAgentOptions,
     Dict[str, Any],
 ]
 
