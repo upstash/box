@@ -647,7 +647,11 @@ describe("box.agent.run", () => {
   });
 
   it("sends Gemini agent_options in request body", async () => {
-    const { box, fetchMock } = await createTestBox<Agent.Gemini>();
+    const { box, fetchMock } = await createTestBox<Agent.Gemini>({
+      agent: Agent.Gemini,
+      model: "google/gemini-4-neon",
+    });
+    expect(box.modelConfig.harness).toBe(Agent.Gemini);
 
     fetchMock.mockResolvedValueOnce(
       mockSSEResponse([
