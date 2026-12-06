@@ -1,22 +1,4 @@
-import { inferDefaultProvider } from "@upstash/box";
 import { CliError } from "./errors.js";
-
-/**
- * The harness a box's runs use. A box given only a model (e.g. through
- * `configureModel`) has no stored harness: the backend infers it from the
- * run's model, and so does this.
- * @param config - the box's `modelConfig`.
- * @param model - the run's own model, when it overrides the box's (a schedule's `--model`).
- * @returns the harness, or undefined when the box has neither harness nor model.
- */
-export function runHarness(
-  config: { harness?: string; model?: string },
-  model?: string,
-): string | undefined {
-  if (config.harness) return config.harness;
-  const runModel = model ?? config.model;
-  return runModel ? inferDefaultProvider(runModel) : undefined;
-}
 
 /**
  * The agent option that sets effort for each harness, and the levels it takes.
@@ -37,7 +19,7 @@ const EFFORT_OPTION: Record<string, { key: string; levels: readonly string[] }> 
 
 /**
  * Translate `--effort` into the agent options for the box's harness.
- * @param harness - the box's harness, from `runHarness(box.modelConfig)`.
+ * @param harness - the box's harness, from `box.modelConfig.harness`.
  * @param level - the level the user passed.
  * @returns a one-key options object for the SDK.
  */
@@ -68,7 +50,7 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
  * be merged into what is stored. Two stored shapes would otherwise win over
  * it: Codex options come back snake_case (`model_reasoning_effort`), and an
  * OpenCode `extra_body.reasoning` overrides `reasoningEffort` on OpenRouter.
- * @param harness - the box's harness, from `runHarness(box.modelConfig)`.
+ * @param harness - the box's harness, from `box.modelConfig.harness`.
  * @param current - the schedule's stored agent options.
  * @param level - the level the user passed.
  * @returns the full options to send.

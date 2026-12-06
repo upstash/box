@@ -3,10 +3,7 @@ import { runCommandAction } from "../../commands/run.js";
 import { CliError } from "../../core/errors.js";
 
 const getBox = vi.hoisted(() => vi.fn());
-vi.mock("@upstash/box", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@upstash/box")>()),
-  Box: { get: getBox },
-}));
+vi.mock("@upstash/box", () => ({ Box: { get: getBox } }));
 
 const readFileSync = vi.hoisted(() => vi.fn());
 vi.mock("node:fs", async (importOriginal) => ({
@@ -67,22 +64,6 @@ describe("box run", () => {
     );
     await runCommandAction(["go"], { ...flags, effort });
     expect(stream).toHaveBeenCalledWith({ prompt: "go", options });
-  });
-
-  it("maps --effort for a box that has a model but no stored harness", async () => {
-    // A box given only a model (configureModel) has no harness; the backend
-    // infers it from the model, and so does the CLI.
-    const stream = vi.fn().mockResolvedValue({
-      async *[Symbol.asyncIterator]() {
-        yield { type: "finish", output: "ok", sessionId: "s", usage: {} };
-      },
-    });
-    getBox.mockResolvedValue({
-      agent: { stream },
-      modelConfig: { harness: undefined, model: "google/gemini-4-neon" },
-    });
-    await runCommandAction(["go"], { ...flags, effort: "low" });
-    expect(stream).toHaveBeenCalledWith({ prompt: "go", options: { effort: "low" } });
   });
 
   it("sends no agent options without --effort", async () => {

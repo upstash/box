@@ -1,6 +1,6 @@
 import { Box } from "@upstash/box";
 import { announceBox, resolveBoxId } from "../core/box-ref.js";
-import { effortOptions, mergeEffort, runHarness } from "../core/effort.js";
+import { effortOptions, mergeEffort } from "../core/effort.js";
 import { CliError } from "../core/errors.js";
 import { emit, requireToken, timeoutMs, type GlobalFlags } from "../core/io.js";
 
@@ -71,9 +71,7 @@ export async function scheduleAgentCommand(prompt: string[], flags: ScheduleFlag
   const box = await open(flags);
   const timeout = timeoutMs(flags.timeout);
   const options =
-    flags.effort === undefined
-      ? undefined
-      : effortOptions(runHarness(box.modelConfig, flags.model), flags.effort);
+    flags.effort === undefined ? undefined : effortOptions(box.modelConfig.harness, flags.effort);
   const schedule = await box.schedule.agent({
     cron: flags.cron,
     prompt: text,
@@ -146,12 +144,11 @@ export async function scheduleUpdateCommand(
 
   const box = await open(flags);
   if (flags.effort !== undefined) {
-    const harness = runHarness(box.modelConfig, flags.model);
     // Validate before the extra request, so a bad level fails without it.
-    effortOptions(harness, flags.effort);
+    effortOptions(box.modelConfig.harness, flags.effort);
     const current = await box.schedule.get(id);
     Object.assign(changes, {
-      options: mergeEffort(harness, current.agent_options, flags.effort),
+      options: mergeEffort(box.modelConfig.harness, current.agent_options, flags.effort),
     });
   }
   const schedule = await box.schedule.update(id, changes);

@@ -17,10 +17,7 @@ import {
 import { CliError } from "../../core/errors.js";
 
 const getBox = vi.hoisted(() => vi.fn());
-vi.mock("@upstash/box", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@upstash/box")>()),
-  Box: { get: getBox },
-}));
+vi.mock("@upstash/box", () => ({ Box: { get: getBox } }));
 
 vi.mock("../../core/box-ref.js", () => ({
   resolveBoxId: vi.fn(() => ({ id: "b1", source: "flag" })),
@@ -109,37 +106,6 @@ describe("schedule and config", () => {
 
       expect(agent).toHaveBeenCalledWith(
         expect.objectContaining({ options: { modelReasoningEffort: "xhigh" } }),
-      );
-    });
-
-    it("infers the harness from the model for --effort when the box has none", async () => {
-      const agent = vi.fn().mockResolvedValue({ id: "sch-3" });
-      getBox.mockResolvedValue({
-        schedule: { agent },
-        modelConfig: { harness: undefined, model: "google/gemini-4-neon" },
-      });
-
-      await scheduleAgentCommand(["x"], { ...flags, cron: "@daily", effort: "max" });
-
-      expect(agent).toHaveBeenCalledWith(expect.objectContaining({ options: { effort: "max" } }));
-    });
-
-    it("infers the harness from --model when the box has no harness", async () => {
-      const agent = vi.fn().mockResolvedValue({ id: "sch-4" });
-      getBox.mockResolvedValue({
-        schedule: { agent },
-        modelConfig: { harness: undefined, model: "anthropic/claude-opus-5-5" },
-      });
-
-      await scheduleAgentCommand(["x"], {
-        ...flags,
-        cron: "@daily",
-        model: "openai/gpt-6.1-sol",
-        effort: "minimal",
-      });
-
-      expect(agent).toHaveBeenCalledWith(
-        expect.objectContaining({ options: { modelReasoningEffort: "minimal" } }),
       );
     });
 

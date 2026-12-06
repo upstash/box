@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { Box } from "@upstash/box";
 import { announceBox, resolveBoxId } from "../core/box-ref.js";
-import { effortOptions, runHarness } from "../core/effort.js";
+import { effortOptions } from "../core/effort.js";
 import { CliError } from "../core/errors.js";
 import { emit, note, requireToken, timeoutMs, type GlobalFlags } from "../core/io.js";
 
@@ -67,9 +67,7 @@ export async function runCommandAction(parts: string[], flags: RunFlags): Promis
   const box = await Box.get(resolved.id, { apiKey: requireToken(flags.token) });
 
   const options =
-    flags.effort === undefined
-      ? undefined
-      : effortOptions(runHarness(box.modelConfig), flags.effort);
+    flags.effort === undefined ? undefined : effortOptions(box.modelConfig.harness, flags.effort);
 
   const run = await box.agent.stream({
     prompt,
