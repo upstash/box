@@ -43,8 +43,8 @@ describe("inferDefaultProvider", () => {
     expect(inferDefaultProvider("cursor/composer-2.5")).toBe(Agent.Cursor);
   });
 
-  it("returns Gemini for google/ prefix", () => {
-    expect(inferDefaultProvider("google/gemini-4-neon")).toBe(Agent.Gemini);
+  it("returns Antigravity for google/ prefix", () => {
+    expect(inferDefaultProvider("google/gemini-4-neon")).toBe(Agent.Antigravity);
   });
 
   it("keeps Gemini through gateways on the gateway's harness", () => {

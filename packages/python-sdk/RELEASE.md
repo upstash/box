@@ -19,6 +19,7 @@ Each release records the JS feature level it reached parity with:
 | 0.4.0              | 0.7.9 (run timeouts and cancel, `git.exec` result, Neon models) |
 | 0.4.1              | 0.8.0 (new models and agent-key policy), plus readiness polling from #277 |
 | 0.4.2              | 0.8.2 (Gemini harness)      |
+| 0.4.3              | 0.8.3 (Gemini harness renamed to Antigravity) |
 
 When a JS feature is mirrored, bump the Python patch/minor version and update the
 row above (and `__version__` in `upstash_box/_version.py` + `version` in
@@ -40,8 +41,8 @@ after environment approval.
 ```bash
 # 1. bump version in pyproject.toml + upstash_box/_version.py, update CHANGELOG
 # 2. tag and push:
-git tag python-sdk-v0.4.2
-git push origin python-sdk-v0.4.2
+git tag python-sdk-v0.4.3
+git push origin python-sdk-v0.4.3
 # 3. approve the `pypi` environment in the Actions run
 ```
 

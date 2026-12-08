@@ -103,6 +103,26 @@ describe("createWizard", () => {
     expect(vi.mocked(interactiveSelect)).toHaveBeenCalledTimes(5);
   });
 
+  it("offers the Antigravity harness", async () => {
+    vi.mocked(interactiveSelect)
+      .mockResolvedValueOnce("node") // runtime
+      .mockResolvedValueOnce("agent") // action: configure agent
+      .mockResolvedValueOnce("antigravity") // provider
+      .mockResolvedValueOnce("google/gemini-4-neon") // model
+      .mockResolvedValueOnce("stored") // API key option
+      .mockResolvedValueOnce("create"); // action: create
+
+    const result = await createWizard();
+
+    expect(result).toMatchObject({
+      agentModel: "google/gemini-4-neon",
+      agentProvider: "antigravity",
+    });
+    const providerItems = vi.mocked(interactiveSelect).mock.calls[2]![0].items;
+    expect(providerItems).toContainEqual({ label: "Antigravity", value: "antigravity" });
+    expect(providerItems.map((item) => item.value)).not.toContain("gemini");
+  });
+
   it("stored key option → agentApiKey is 'stored'", async () => {
     vi.mocked(interactiveSelect)
       .mockResolvedValueOnce("node") // runtime

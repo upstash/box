@@ -646,12 +646,12 @@ describe("box.agent.run", () => {
     });
   });
 
-  it("sends Gemini agent_options in request body", async () => {
-    const { box, fetchMock } = await createTestBox<Agent.Gemini>({
-      agent: Agent.Gemini,
+  it("sends Antigravity agent_options in request body", async () => {
+    const { box, fetchMock } = await createTestBox<Agent.Antigravity>({
+      agent: Agent.Antigravity,
       model: "google/gemini-4-neon",
     });
-    expect(box.modelConfig.harness).toBe(Agent.Gemini);
+    expect(box.modelConfig.harness).toBe(Agent.Antigravity);
 
     fetchMock.mockResolvedValueOnce(
       mockSSEResponse([
@@ -665,6 +665,27 @@ describe("box.agent.run", () => {
     const [, runCall] = fetchMock.mock.calls;
     const body = JSON.parse(runCall[1].body as string);
     expect(body.agent_options).toEqual({ effort: "xhigh" });
+  });
+
+  it("sends agent_options for the deprecated Agent.Gemini alias", async () => {
+    const { box, fetchMock } = await createTestBox<Agent.Gemini>({
+      agent: Agent.Gemini,
+      model: "google/gemini-4-neon",
+    });
+    expect(box.modelConfig.harness).toBe(Agent.Gemini);
+
+    fetchMock.mockResolvedValueOnce(
+      mockSSEResponse([
+        { event: "run_start", data: { run_id: "r1" } },
+        { event: "done", data: { output: "ok" } },
+      ]),
+    );
+
+    await box.agent.run({ prompt: "test", options: { effort: "low" } });
+
+    const [, runCall] = fetchMock.mock.calls;
+    const body = JSON.parse(runCall[1].body as string);
+    expect(body.agent_options).toEqual({ effort: "low" });
   });
 
   it("does not send agent_options when not provided", async () => {

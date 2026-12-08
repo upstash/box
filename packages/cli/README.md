@@ -192,7 +192,7 @@ box run "Reply with just the version" --json
 
 The box needs an agent, which means it was created with `--agent-model` and `--agent-harness`.
 
-`--effort` takes the levels the box's harness supports: `low`, `medium`, `high`, `max` for Claude Code; `none`, `minimal`, `low`, `medium`, `high`, `xhigh` for Codex; `low`, `medium`, `high` for OpenCode; `low`, `medium`, `high`, `xhigh`, `max` for Gemini. Cursor and custom harnesses have no effort option. `box schedule agent` and `box schedule update` take the same flag.
+`--effort` takes the levels the box's harness supports: `low`, `medium`, `high`, `max` for Claude Code; `none`, `minimal`, `low`, `medium`, `high`, `xhigh` for Codex; `low`, `medium`, `high` for OpenCode; `low`, `medium`, `high`, `xhigh`, `max` for Antigravity. Cursor and custom harnesses have no effort option. `box schedule agent` and `box schedule update` take the same flag.
 
 ### `box create`
 
@@ -226,7 +226,7 @@ box create --no-repl \
 | `--browser`                | Provision a headless Chromium                                                            |                               |
 | `--clone-repo <repo>`      | Clone this repository after creating the box                                             |                               |
 | `--agent-model <model>`    | Agent model identifier                                                                   |                               |
-| `--agent-harness <name>`   | `claude-code`, `codex`, `opencode`, `cursor`, `gemini`                                   | required with `--agent-model` |
+| `--agent-harness <name>`   | `claude-code`, `codex`, `opencode`, `cursor`, `antigravity`                              | required with `--agent-model` |
 | `--agent-api-key [key]`    | Pass a key, or `stored` for the key saved in the console                                 | key saved in the console      |
 | `--git-token <token>`      | GitHub personal access token                                                             |                               |
 | `--git-user-name <name>`   | Git `user.name` inside the box                                                           | `Upstash Box`                 |

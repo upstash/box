@@ -29,7 +29,25 @@ async def test_create_basic():
 
 
 @respx.mock
-async def test_create_gemini_harness():
+async def test_create_antigravity_harness():
+    route = respx.post(CREATE_URL).mock(return_value=httpx.Response(200, json=TEST_BOX_DATA))
+    box = await AsyncBox.create(
+        agent={
+            "harness": Agent.ANTIGRAVITY,
+            "model": GeminiModel.GEMINI_4_NEON,
+            "api_key": "AIza-key",
+        },
+        **_opts(),
+    )
+    body = last_json_body(route)
+    assert body["agent"] == "antigravity"
+    assert body["model"] == "google/gemini-4-neon"
+    assert body["agent_api_key"] == "AIza-key"
+    await box.aclose()
+
+
+@respx.mock
+async def test_create_deprecated_gemini_harness():
     route = respx.post(CREATE_URL).mock(return_value=httpx.Response(200, json=TEST_BOX_DATA))
     box = await AsyncBox.create(
         agent={"harness": Agent.GEMINI, "model": GeminiModel.GEMINI_4_NEON, "api_key": "AIza-key"},

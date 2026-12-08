@@ -43,6 +43,9 @@ class Agent(str, Enum):
     CODEX = "codex"
     OPEN_CODE = "opencode"
     CURSOR = "cursor"
+    # Google's Antigravity CLI (``agy``), running Gemini models with a Gemini API key.
+    ANTIGRAVITY = "antigravity"
+    # Deprecated alias of ANTIGRAVITY: the harness shipped as "gemini" in 0.4.2.
     GEMINI = "gemini"
     CUSTOM = "custom"
 
@@ -315,7 +318,7 @@ class CursorModel(str, Enum):
 
 
 class GeminiModel(str, Enum):
-    """Gemini model identifiers for the Gemini harness (Google's Antigravity CLI).
+    """Gemini model identifiers for the Antigravity harness (Google's Antigravity CLI).
 
     Runs use your Google AI Studio (Gemini API) key. The harness runs only the
     models the Antigravity CLI knows, so models such as Flash-Lite are not listed.
@@ -483,9 +486,13 @@ class OpenCodeAgentOptions(TypedDict, total=False):
 CursorAgentOptions = Dict[str, Any]
 
 
-# Runs are unattended, so the Gemini harness approves every tool call.
-class GeminiAgentOptions(TypedDict, total=False):
+# Runs are unattended, so the Antigravity harness approves every tool call.
+class AntigravityAgentOptions(TypedDict, total=False):
     effort: Literal["low", "medium", "high", "xhigh", "max"]
+
+
+# Deprecated alias: use AntigravityAgentOptions.
+GeminiAgentOptions = AntigravityAgentOptions
 
 
 # Union of the known per-harness option shapes plus a raw-dict escape hatch (the
@@ -496,7 +503,7 @@ AgentOptions = Union[
     ClaudeCodeAgentOptions,
     CodexAgentOptions,
     OpenCodeAgentOptions,
-    GeminiAgentOptions,
+    AntigravityAgentOptions,
     Dict[str, Any],
 ]
 

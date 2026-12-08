@@ -37,6 +37,9 @@ export enum Agent {
   Codex = "codex",
   OpenCode = "opencode",
   Cursor = "cursor",
+  /** Google's Antigravity CLI (`agy`), running Gemini models with a Gemini API key. */
+  Antigravity = "antigravity",
+  /** @deprecated Use `Agent.Antigravity`. */
   Gemini = "gemini",
   Custom = "custom",
 }
@@ -333,7 +336,7 @@ export enum CursorModel {
 }
 
 /**
- * Gemini model identifiers for the Gemini harness (Google's Antigravity CLI).
+ * Gemini model identifiers for the Antigravity harness (Google's Antigravity CLI).
  * Runs use your Google AI Studio (Gemini API) key. The harness runs only the
  * models the Antigravity CLI knows, so models such as Flash-Lite are not listed.
  */
@@ -412,7 +415,14 @@ type HarnessConfig =
       runner?: never;
     }
   | { harness: Agent.Cursor; model: CursorModel; provider?: never; runner?: never }
-  | { harness: Agent.Gemini; model: GeminiModel; provider?: never; runner?: never }
+  | { harness: Agent.Antigravity; model: GeminiModel; provider?: never; runner?: never }
+  | {
+      /** `Agent.Gemini` is deprecated: use `Agent.Antigravity`. */
+      harness: Agent.Gemini;
+      model: GeminiModel;
+      provider?: never;
+      runner?: never;
+    }
   | { harness: string; model: string; provider?: never; runner?: never }
   | {
       /** @deprecated Use `harness` instead. */
@@ -444,6 +454,13 @@ type HarnessConfig =
     }
   | {
       /** @deprecated Use `harness` instead. */
+      provider: Agent.Antigravity;
+      model: GeminiModel;
+      harness?: never;
+      runner?: never;
+    }
+  | {
+      /** @deprecated Use `harness: Agent.Antigravity` instead. */
       provider: Agent.Gemini;
       model: GeminiModel;
       harness?: never;
@@ -559,17 +576,20 @@ export interface OpenCodeAgentOptions {
 export type CursorAgentOptions = Record<string, unknown>;
 
 /**
- * SDK-specific options forwarded to the Gemini agent.
+ * SDK-specific options forwarded to the Antigravity agent.
  *
  * Runs are unattended, so the harness approves every tool call.
  *
  * A type alias rather than an interface, so it is assignable to the
  * `Record<string, unknown>` options of a box whose harness type is unknown.
  */
-export type GeminiAgentOptions = {
+export type AntigravityAgentOptions = {
   /** Thinking depth */
   effort?: "low" | "medium" | "high" | "xhigh" | "max";
 };
+
+/** @deprecated Use `AntigravityAgentOptions`. */
+export type GeminiAgentOptions = AntigravityAgentOptions;
 
 /**
  * Resolves the correct agent options type based on the provider.
@@ -582,8 +602,8 @@ export type AgentOptions<TProvider = unknown> = TProvider extends Agent.ClaudeCo
       ? OpenCodeAgentOptions
       : TProvider extends Agent.Cursor
         ? CursorAgentOptions
-        : TProvider extends Agent.Gemini
-          ? GeminiAgentOptions
+        : TProvider extends Agent.Antigravity | Agent.Gemini
+          ? AntigravityAgentOptions
           : Record<string, unknown>;
 
 /**

@@ -504,11 +504,11 @@ program
   .option("--agent-model <model>", "Agent model identifier")
   .option(
     "--agent-harness <harness>",
-    "Agent harness (claude-code, codex, opencode, cursor, gemini)",
+    "Agent harness (claude-code, codex, opencode, cursor, antigravity)",
   )
   .option(
     "--agent-provider <provider>",
-    "Agent provider (claude-code, codex, opencode, cursor, gemini)",
+    "Agent provider (claude-code, codex, opencode, cursor, antigravity)",
   )
   .option("--agent-runner <runner>")
   .option(
@@ -601,11 +601,11 @@ program
   .option("--agent-model <model>", "Agent model identifier")
   .option(
     "--agent-harness <harness>",
-    "Agent harness (claude-code, codex, opencode, cursor, gemini)",
+    "Agent harness (claude-code, codex, opencode, cursor, antigravity)",
   )
   .option(
     "--agent-provider <provider>",
-    "Agent provider (claude-code, codex, opencode, cursor, gemini)",
+    "Agent provider (claude-code, codex, opencode, cursor, antigravity)",
   )
   .option("--agent-runner <runner>")
   .option(

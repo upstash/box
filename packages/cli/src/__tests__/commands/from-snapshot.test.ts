@@ -111,6 +111,28 @@ describe("fromSnapshotCommand", () => {
     expect(startRepl).toHaveBeenCalledWith(mockBox);
   });
 
+  it.each(["antigravity", "gemini"])(
+    "sends the antigravity harness for --agent-harness %s",
+    async (harness) => {
+      vi.mocked(Box.fromSnapshot).mockResolvedValueOnce({ id: "box-3" } as any);
+
+      await withTty(async () => {
+        await fromSnapshotCommand("snap-1", {
+          token: "key",
+          agentModel: "google/gemini-4-neon",
+          agentHarness: harness,
+        });
+      });
+
+      expect(Box.fromSnapshot).toHaveBeenCalledWith(
+        "snap-1",
+        expect.objectContaining({
+          agent: { harness: "antigravity", model: "google/gemini-4-neon", apiKey: undefined },
+        }),
+      );
+    },
+  );
+
   it("restores without a REPL when --no-repl is given", async () => {
     // The reason snapshot list/delete were write-only: an agent could make a
     // snapshot and never restore one, because restore always opened a REPL.

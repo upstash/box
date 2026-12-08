@@ -155,7 +155,24 @@ describe("createCommand", () => {
     expect(exitSpy).not.toHaveBeenCalled();
   });
 
-  it("creates a Gemini box", async () => {
+  it("creates an Antigravity box", async () => {
+    vi.mocked(Box.create).mockResolvedValueOnce({ id: "box-1" } as any);
+
+    await createCommand({
+      token: "key",
+      agentModel: "google/gemini-4-neon",
+      agentHarness: "antigravity",
+      agentApiKey: "AIza-key",
+    });
+
+    expect(Box.create).toHaveBeenCalledWith(
+      expect.objectContaining({
+        agent: { harness: "antigravity", model: "google/gemini-4-neon", apiKey: "AIza-key" },
+      }),
+    );
+  });
+
+  it("maps the deprecated gemini harness to antigravity", async () => {
     vi.mocked(Box.create).mockResolvedValueOnce({ id: "box-1" } as any);
 
     await createCommand({
@@ -167,7 +184,7 @@ describe("createCommand", () => {
 
     expect(Box.create).toHaveBeenCalledWith(
       expect.objectContaining({
-        agent: { harness: "gemini", model: "google/gemini-4-neon", apiKey: "AIza-key" },
+        agent: { harness: "antigravity", model: "google/gemini-4-neon", apiKey: "AIza-key" },
       }),
     );
   });

@@ -14,8 +14,11 @@ const EFFORT_OPTION: Record<string, { key: string; levels: readonly string[] }> 
     levels: ["none", "minimal", "low", "medium", "high", "xhigh"],
   },
   opencode: { key: "reasoningEffort", levels: ["low", "medium", "high"] },
-  gemini: { key: "effort", levels: ["low", "medium", "high", "xhigh", "max"] },
+  antigravity: { key: "effort", levels: ["low", "medium", "high", "xhigh", "max"] },
 };
+
+/** Deprecated harness names and the harness they stand for. */
+const HARNESS_ALIASES: Record<string, string> = { gemini: "antigravity" };
 
 /**
  * Translate `--effort` into the agent options for the box's harness.
@@ -24,7 +27,8 @@ const EFFORT_OPTION: Record<string, { key: string; levels: readonly string[] }> 
  * @returns a one-key options object for the SDK.
  */
 export function effortOptions(harness: string | undefined, level: string): Record<string, string> {
-  const option = harness === undefined ? undefined : EFFORT_OPTION[harness];
+  const option =
+    harness === undefined ? undefined : EFFORT_OPTION[HARNESS_ALIASES[harness] ?? harness];
   if (!option) {
     throw new CliError(
       `--effort is not supported for the ${harness ?? "unknown"} harness. ` +

@@ -378,12 +378,12 @@ stream.result; // final output
 
 The preferred field in agent config is `harness`, and it is required. Deprecated aliases `provider` and `runner` still work for backward compatibility.
 
-| Enum               | Value         |
-| ------------------ | ------------- |
-| `Agent.ClaudeCode` | `claude-code` |
-| `Agent.Codex`      | `codex`       |
-| `Agent.OpenCode`   | `opencode`    |
-| `Agent.Gemini`     | `gemini`      |
+| Enum                | Value         |
+| ------------------- | ------------- |
+| `Agent.ClaudeCode`  | `claude-code` |
+| `Agent.Codex`       | `codex`       |
+| `Agent.OpenCode`    | `opencode`    |
+| `Agent.Antigravity` | `antigravity` |
 
 ## Models
 
@@ -454,9 +454,9 @@ The preferred field in agent config is `harness`, and it is required. Deprecated
 | `OpenRouterModel.O3`                | `openrouter/openai/o3`                   |
 | `OpenRouterModel.O4_Mini`           | `openrouter/openai/o4-mini`              |
 
-### Gemini
+### Antigravity
 
-The Gemini harness runs Google's Antigravity CLI with your Google AI Studio (Gemini API) key. Run option: `effort` (`low`, `medium`, `high`, `xhigh`, `max`). Runs are unattended, so the harness approves every tool call.
+The Antigravity harness runs Google's Antigravity CLI, which runs Gemini models with your Gemini API key (from Google AI Studio). `Agent.Gemini` (`gemini`) is a deprecated alias for `Agent.Antigravity`. Run option: `effort` (`low`, `medium`, `high`, `xhigh`, `max`). Runs are unattended, so the harness approves every tool call.
 
 | Enum                            | Value                      |
 | ------------------------------- | -------------------------- |

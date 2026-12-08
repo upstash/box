@@ -104,7 +104,7 @@ def infer_default_provider(model: str) -> Agent:
     if model.startswith("cursor/"):
         return Agent.CURSOR
     if model.startswith("google/"):
-        return Agent.GEMINI
+        return Agent.ANTIGRAVITY
     if model.startswith("vercel/openai/"):
         return Agent.CODEX
     if model.startswith("vercel/"):
