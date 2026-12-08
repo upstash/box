@@ -33,6 +33,7 @@ export type {
   ClaudeCodeAgentOptions,
   CodexAgentOptions,
   CursorAgentOptions,
+  AntigravityAgentOptions,
   GeminiAgentOptions,
   OpenCodeAgentOptions,
   BoxConfig,

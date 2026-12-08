@@ -4,6 +4,15 @@ All notable changes to `upstash-box` (Python) are documented here.
 
 ## Unreleased
 
+## 0.4.3
+
+- Rename the Gemini harness to Antigravity, after the Google Antigravity CLI
+  (``agy``) it runs: use ``Agent.ANTIGRAVITY`` (``"antigravity"``) and
+  ``AntigravityAgentOptions``. It still runs Gemini models (``GeminiModel``,
+  ``google/`` IDs) with your Gemini API key, and ``infer_default_provider`` now
+  maps ``google/`` models to ``Agent.ANTIGRAVITY``. ``Agent.GEMINI`` and
+  ``GeminiAgentOptions`` remain as deprecated aliases. Mirrors `@upstash/box`.
+
 ## 0.4.2
 
 - Add the Gemini harness (``Agent.GEMINI``), which runs Google's Gemini models

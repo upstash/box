@@ -87,7 +87,22 @@ describe("Box.create", () => {
     expect(body.agent_api_key).toBe("crsr-key");
   });
 
-  it("sends Gemini harness, model, and API key", async () => {
+  it("sends Antigravity harness, model, and API key", async () => {
+    const data = { ...TEST_BOX_DATA, status: "running" };
+    vi.mocked(fetch).mockResolvedValueOnce(mockResponse(data));
+
+    await Box.create({
+      ...TEST_CONFIG,
+      agent: { harness: Agent.Antigravity, model: GeminiModel.Gemini_4_Neon, apiKey: "AIza-key" },
+    });
+
+    const body = JSON.parse(vi.mocked(fetch).mock.calls[0]![1]?.body as string);
+    expect(body.agent).toBe("antigravity");
+    expect(body.model).toBe("google/gemini-4-neon");
+    expect(body.agent_api_key).toBe("AIza-key");
+  });
+
+  it("still sends the deprecated Agent.Gemini harness as gemini", async () => {
     const data = { ...TEST_BOX_DATA, status: "running" };
     vi.mocked(fetch).mockResolvedValueOnce(mockResponse(data));
 
@@ -97,7 +112,7 @@ describe("Box.create", () => {
     });
 
     const body = JSON.parse(vi.mocked(fetch).mock.calls[0]![1]?.body as string);
-    expect(body.agent).toBe(Agent.Gemini);
+    expect(body.agent).toBe("gemini");
     expect(body.model).toBe("google/gemini-4-neon");
     expect(body.agent_api_key).toBe("AIza-key");
   });

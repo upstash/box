@@ -286,8 +286,10 @@ async def test_codex_agent_options_snake_case_passthrough():
 
 
 @respx.mock
-async def test_gemini_agent_options_passthrough():
-    box = await make_async_box(respx.mock, {"agent": "gemini", "model": "google/gemini-4-neon"})
+async def test_antigravity_agent_options_passthrough():
+    box = await make_async_box(
+        respx.mock, {"agent": "antigravity", "model": "google/gemini-4-neon"}
+    )
     route = respx.post(RUN_URL).mock(
         return_value=sse_response(
             [
@@ -298,6 +300,21 @@ async def test_gemini_agent_options_passthrough():
     )
     await box.agent.run(prompt="test", options={"effort": "xhigh"})
     assert last_json_body(route)["agent_options"] == {"effort": "xhigh"}
+
+
+@respx.mock
+async def test_deprecated_gemini_agent_options_passthrough():
+    box = await make_async_box(respx.mock, {"agent": "gemini", "model": "google/gemini-4-neon"})
+    route = respx.post(RUN_URL).mock(
+        return_value=sse_response(
+            [
+                {"event": "run_start", "data": {"run_id": "r1"}},
+                {"event": "done", "data": {"output": "ok"}},
+            ]
+        )
+    )
+    await box.agent.run(prompt="test", options={"effort": "max"})
+    assert last_json_body(route)["agent_options"] == {"effort": "max"}
 
 
 @respx.mock

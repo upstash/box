@@ -17,8 +17,11 @@ function resolveCliAgentHarness(harness: string | undefined): string | undefined
     case "codex":
     case "opencode":
     case "cursor":
-    case "gemini":
+    case "antigravity":
       return harness;
+    // Deprecated alias: the Antigravity harness shipped as "gemini".
+    case "gemini":
+      return "antigravity";
     case "custom":
       throw new CliError(
         "custom agent boxes require customHarness config and are not supported by this CLI command yet. Use the SDK or REST API.",

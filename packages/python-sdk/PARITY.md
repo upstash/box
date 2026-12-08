@@ -18,6 +18,8 @@ JS `Run`/`StreamRun` → Python `Run`/`StreamRun` (+ `AsyncRun`/`AsyncStreamRun`
 | `inferDefaultProvider` | `infer_default_provider`     |
 | `runCustomHarness`     | `run_custom_harness`         |
 | `Agent`, `ClaudeCode`, `OpenAICodex`, `OpenCodeModel`, `OpenRouterModel`, `VercelModel`, `NeonModel`, `CursorModel`, `GeminiModel`, `BoxApiKey` | same names (str-Enums) |
+| `Agent.Antigravity` (+ deprecated `Agent.Gemini`) | `Agent.ANTIGRAVITY` (+ deprecated `Agent.GEMINI`) |
+| `AntigravityAgentOptions` (+ deprecated `GeminiAgentOptions`) | `AntigravityAgentOptions` (+ deprecated `GeminiAgentOptions`) |
 
 ## `Box` instance methods/properties
 

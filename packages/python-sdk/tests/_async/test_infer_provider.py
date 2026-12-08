@@ -1,4 +1,4 @@
-from upstash_box import Agent, infer_default_provider
+from upstash_box import Agent, AntigravityAgentOptions, GeminiAgentOptions, infer_default_provider
 
 
 def test_openrouter_prefix():
@@ -30,7 +30,13 @@ def test_cursor_prefix():
 
 
 def test_google_prefix():
-    assert infer_default_provider("google/gemini-4-neon") == Agent.GEMINI
+    assert infer_default_provider("google/gemini-4-neon") == Agent.ANTIGRAVITY
+
+
+def test_deprecated_gemini_agent_alias():
+    assert Agent.GEMINI.value == "gemini"
+    assert Agent.ANTIGRAVITY.value == "antigravity"
+    assert GeminiAgentOptions is AntigravityAgentOptions
 
 
 def test_gemini_through_gateways_keeps_the_gateway_harness():

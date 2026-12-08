@@ -211,12 +211,13 @@ describe("MODEL_OPTIONS_BY_AGENT", () => {
     expect(claudeNeon).not.toContain(NeonModel.GPT_5_5);
   });
 
-  it("offers every Gemini model for the Gemini harness", () => {
-    const geminiModels = MODEL_OPTIONS_BY_AGENT[Agent.Gemini].flatMap((group) =>
+  it("offers every Gemini model for the Antigravity harness", () => {
+    const geminiModels = MODEL_OPTIONS_BY_AGENT[Agent.Antigravity].flatMap((group) =>
       group.options.map((o) => o.value),
     );
     expect([...geminiModels].sort()).toEqual([...Object.values(GeminiModel)].sort());
     expect(geminiModels[0]).toBe(GeminiModel.Gemini_4_Neon);
+    expect(MODEL_OPTIONS_BY_AGENT[Agent.Gemini]).toBe(MODEL_OPTIONS_BY_AGENT[Agent.Antigravity]);
   });
 
   it("includes Cursor models", () => {
