@@ -1,5 +1,12 @@
 # @upstash/dsh-box
 
+## 0.1.12
+
+### Patch Changes
+
+- Updated dependencies [3b4b24c]
+  - @upstash/box@0.8.2
+
 ## 0.1.11
 
 ### Patch Changes
