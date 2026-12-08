@@ -20,6 +20,7 @@ const PROVIDERS: SelectItem<Agent>[] = [
   { label: "OpenAI Codex", value: Agent.Codex },
   { label: "OpenCode", value: Agent.OpenCode },
   { label: "Cursor", value: Agent.Cursor },
+  { label: "Gemini", value: Agent.Gemini },
 ];
 
 type ApiKeyOption = "stored" | "custom";

@@ -13,6 +13,7 @@ export { appendTelemetryIdentity } from "./telemetry.js";
 export {
   ClaudeCode,
   CursorModel,
+  GeminiModel,
   OpenAICodex,
   OpenCodeModel,
   OpenRouterModel,
@@ -32,6 +33,7 @@ export type {
   ClaudeCodeAgentOptions,
   CodexAgentOptions,
   CursorAgentOptions,
+  GeminiAgentOptions,
   OpenCodeAgentOptions,
   BoxConfig,
   BoxConnectionOptions,

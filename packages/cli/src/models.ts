@@ -2,6 +2,7 @@ import {
   Agent,
   ClaudeCode,
   CursorModel,
+  GeminiModel,
   OpenAICodex,
   OpenCodeModel,
   NeonModel,
@@ -379,6 +380,20 @@ export const MODEL_OPTIONS_BY_AGENT: Record<
         { value: CursorModel.Gemini_3_Flash, label: "Gemini 3 Flash" },
         { value: CursorModel.Grok_4_20, label: "Grok 4.20" },
         { value: CursorModel.Kimi_K2_5, label: "Kimi K2.5" },
+      ],
+    },
+  ],
+  [Agent.Gemini]: [
+    {
+      label: "Google",
+      options: [
+        { value: GeminiModel.Gemini_4_Neon, label: "Gemini 4 Neon" },
+        { value: GeminiModel.Gemini_4_Carbon, label: "Gemini 4 Carbon" },
+        { value: GeminiModel.Gemini_4_Hydrogen, label: "Gemini 4 Hydrogen" },
+        { value: GeminiModel.Gemini_3_8_Flash, label: "Gemini 3.8 Flash" },
+        { value: GeminiModel.Gemini_3_7_Flash, label: "Gemini 3.7 Flash" },
+        { value: GeminiModel.Gemini_3_6_Flash, label: "Gemini 3.6 Flash" },
+        { value: GeminiModel.Gemini_3_1_Pro, label: "Gemini 3.1 Pro" },
       ],
     },
   ],

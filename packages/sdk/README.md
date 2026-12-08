@@ -383,6 +383,7 @@ The preferred field in agent config is `harness`, and it is required. Deprecated
 | `Agent.ClaudeCode` | `claude-code` |
 | `Agent.Codex`      | `codex`       |
 | `Agent.OpenCode`   | `opencode`    |
+| `Agent.Gemini`     | `gemini`      |
 
 ## Models
 
@@ -452,6 +453,20 @@ The preferred field in agent config is `harness`, and it is required. Deprecated
 | `OpenRouterModel.GPT_4_1`           | `openrouter/openai/gpt-4.1`              |
 | `OpenRouterModel.O3`                | `openrouter/openai/o3`                   |
 | `OpenRouterModel.O4_Mini`           | `openrouter/openai/o4-mini`              |
+
+### Gemini
+
+The Gemini harness runs Google's Antigravity CLI with your Google AI Studio (Gemini API) key. Run option: `effort` (`low`, `medium`, `high`, `xhigh`, `max`). Runs are unattended, so the harness approves every tool call.
+
+| Enum                            | Value                      |
+| ------------------------------- | -------------------------- |
+| `GeminiModel.Gemini_4_Carbon`   | `google/gemini-4-carbon`   |
+| `GeminiModel.Gemini_4_Neon`     | `google/gemini-4-neon`     |
+| `GeminiModel.Gemini_4_Hydrogen` | `google/gemini-4-hydrogen` |
+| `GeminiModel.Gemini_3_8_Flash`  | `google/gemini-3.8-flash`  |
+| `GeminiModel.Gemini_3_7_Flash`  | `google/gemini-3.7-flash`  |
+| `GeminiModel.Gemini_3_6_Flash`  | `google/gemini-3.6-flash`  |
+| `GeminiModel.Gemini_3_1_Pro`    | `google/gemini-3.1-pro`    |
 
 ## Box Sizes
 

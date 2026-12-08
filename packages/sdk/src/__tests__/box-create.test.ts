@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { Box, BoxError } from "../client.js";
-import { Agent, CursorModel, OpenAICodex } from "../types.js";
+import { Agent, CursorModel, GeminiModel, OpenAICodex } from "../types.js";
 import { mockResponse, TEST_BOX_DATA, TEST_CONFIG } from "./helpers.js";
 
 describe("Box.create", () => {
@@ -85,6 +85,21 @@ describe("Box.create", () => {
     expect(body.agent).toBe(Agent.Cursor);
     expect(body.model).toBe(CursorModel.Composer_2_5);
     expect(body.agent_api_key).toBe("crsr-key");
+  });
+
+  it("sends Gemini harness, model, and API key", async () => {
+    const data = { ...TEST_BOX_DATA, status: "running" };
+    vi.mocked(fetch).mockResolvedValueOnce(mockResponse(data));
+
+    await Box.create({
+      ...TEST_CONFIG,
+      agent: { harness: Agent.Gemini, model: GeminiModel.Gemini_4_Neon, apiKey: "AIza-key" },
+    });
+
+    const body = JSON.parse(vi.mocked(fetch).mock.calls[0]![1]?.body as string);
+    expect(body.agent).toBe(Agent.Gemini);
+    expect(body.model).toBe("google/gemini-4-neon");
+    expect(body.agent_api_key).toBe("AIza-key");
   });
 
   it("sends custom harness config without an agent API key", async () => {

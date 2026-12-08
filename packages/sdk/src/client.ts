@@ -52,6 +52,7 @@ import {
   type ClaudeCodeAgentOptions,
   type CodexAgentOptions,
   type CursorAgentOptions,
+  type GeminiAgentOptions,
   type OpenCodeAgentOptions,
   type AgentConfig,
   type CustomHarnessConfig,
@@ -110,6 +111,7 @@ function base64ToBytes(b64: string): Uint8Array {
 export function inferDefaultProvider(model: string): Agent {
   if (model.startsWith("custom/")) return Agent.Custom;
   if (model.startsWith("cursor/")) return Agent.Cursor;
+  if (model.startsWith("google/")) return Agent.Gemini;
   if (model.startsWith("vercel/openai/")) return Agent.Codex;
   if (model.startsWith("vercel/")) return Agent.ClaudeCode;
   // Default routing for Neon AI Gateway. GPT models default to Codex (Responses API).
@@ -144,6 +146,7 @@ function toBackendAgentOptions(
     | ClaudeCodeAgentOptions
     | CodexAgentOptions
     | CursorAgentOptions
+    | GeminiAgentOptions
     | OpenCodeAgentOptions
     | Record<string, unknown>,
 ): Record<string, unknown> {

@@ -3,6 +3,7 @@ import {
   Agent,
   ClaudeCode,
   CursorModel,
+  GeminiModel,
   NeonModel,
   OpenAICodex,
   OpenCodeModel,
@@ -208,6 +209,14 @@ describe("MODEL_OPTIONS_BY_AGENT", () => {
     const allClaude = Object.values(NeonModel).filter((v) => v.startsWith("neon/claude-"));
     expect([...claudeNeon].sort()).toEqual([...allClaude].sort());
     expect(claudeNeon).not.toContain(NeonModel.GPT_5_5);
+  });
+
+  it("offers every Gemini model for the Gemini harness", () => {
+    const geminiModels = MODEL_OPTIONS_BY_AGENT[Agent.Gemini].flatMap((group) =>
+      group.options.map((o) => o.value),
+    );
+    expect([...geminiModels].sort()).toEqual([...Object.values(GeminiModel)].sort());
+    expect(geminiModels[0]).toBe(GeminiModel.Gemini_4_Neon);
   });
 
   it("includes Cursor models", () => {

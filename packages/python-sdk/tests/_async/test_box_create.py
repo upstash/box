@@ -3,7 +3,7 @@ import pytest
 import respx
 from helpers import TEST_API_KEY, TEST_BASE_URL, TEST_BOX_DATA, last_json_body
 
-from upstash_box import Agent, AsyncBox, BoxApiKey, BoxError
+from upstash_box import Agent, AsyncBox, BoxApiKey, BoxError, GeminiModel
 
 CREATE_URL = f"{TEST_BASE_URL}/v2/box"
 
@@ -25,6 +25,20 @@ async def test_create_basic():
     assert body["runtime"] == "node"
     assert body["agent"] == "claude-code"
     assert body["model"] == "anthropic/claude-sonnet-4-5"
+    await box.aclose()
+
+
+@respx.mock
+async def test_create_gemini_harness():
+    route = respx.post(CREATE_URL).mock(return_value=httpx.Response(200, json=TEST_BOX_DATA))
+    box = await AsyncBox.create(
+        agent={"harness": Agent.GEMINI, "model": GeminiModel.GEMINI_4_NEON, "api_key": "AIza-key"},
+        **_opts(),
+    )
+    body = last_json_body(route)
+    assert body["agent"] == "gemini"
+    assert body["model"] == "google/gemini-4-neon"
+    assert body["agent_api_key"] == "AIza-key"
     await box.aclose()
 
 

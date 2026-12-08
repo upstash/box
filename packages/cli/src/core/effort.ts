@@ -14,6 +14,7 @@ const EFFORT_OPTION: Record<string, { key: string; levels: readonly string[] }> 
     levels: ["none", "minimal", "low", "medium", "high", "xhigh"],
   },
   opencode: { key: "reasoningEffort", levels: ["low", "medium", "high"] },
+  gemini: { key: "effort", levels: ["low", "medium", "high", "xhigh", "max"] },
 };
 
 /**

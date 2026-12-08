@@ -17,6 +17,7 @@ function resolveCliAgentHarness(harness: string | undefined): string | undefined
     case "codex":
     case "opencode":
     case "cursor":
+    case "gemini":
       return harness;
     case "custom":
       throw new CliError(
