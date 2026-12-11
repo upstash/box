@@ -412,6 +412,10 @@ The preferred field in agent config is `harness`, and it is required. Deprecated
 
 | Enum                              | Value                          |
 | --------------------------------- | ------------------------------ |
+| `OpenAICodex.GPT_6_3_Astra`       | `openai/gpt-6.3-astra`         |
+| `OpenAICodex.GPT_6_2_Astra`       | `openai/gpt-6.2-astra`         |
+| `OpenAICodex.GPT_6_2_Sol`         | `openai/gpt-6.2-sol`           |
+| `OpenAICodex.GPT_6_1_Terra`       | `openai/gpt-6.1-terra`         |
 | `OpenAICodex.GPT_6_1_Sol`         | `openai/gpt-6.1-sol`           |
 | `OpenAICodex.GPT_6_Astra`         | `openai/gpt-6-astra`           |
 | `OpenAICodex.GPT_6_Sol`           | `openai/gpt-6-sol`             |
@@ -444,8 +448,15 @@ The preferred field in agent config is `harness`, and it is required. Deprecated
 | `OpenRouterModel.Claude_Haiku_5_5`  | `openrouter/anthropic/claude-haiku-5.5`  |
 | `OpenRouterModel.Claude_Haiku_4_5`  | `openrouter/anthropic/claude-haiku-4-5`  |
 | `OpenRouterModel.DeepSeek_R1`       | `openrouter/deepseek/deepseek-r1`        |
+| `OpenRouterModel.Gemini_4_Neon`     | `openrouter/google/gemini-4-neon`        |
+| `OpenRouterModel.Gemini_4_Carbon`   | `openrouter/google/gemini-4-carbon`      |
+| `OpenRouterModel.Gemini_4_Hydrogen` | `openrouter/google/gemini-4-hydrogen`    |
 | `OpenRouterModel.Gemini_2_5_Pro`    | `openrouter/google/gemini-2.5-pro`       |
 | `OpenRouterModel.Gemini_2_5_Flash`  | `openrouter/google/gemini-2.5-flash`     |
+| `OpenRouterModel.GPT_6_3_Astra`     | `openrouter/openai/gpt-6.3-astra`        |
+| `OpenRouterModel.GPT_6_2_Astra`     | `openrouter/openai/gpt-6.2-astra`        |
+| `OpenRouterModel.GPT_6_2_Sol`       | `openrouter/openai/gpt-6.2-sol`          |
+| `OpenRouterModel.GPT_6_1_Terra`     | `openrouter/openai/gpt-6.1-terra`        |
 | `OpenRouterModel.GPT_6_1_Sol`       | `openrouter/openai/gpt-6.1-sol`          |
 | `OpenRouterModel.GPT_5_6_Sol`       | `openrouter/openai/gpt-5.6-sol`          |
 | `OpenRouterModel.GPT_5_6_Terra`     | `openrouter/openai/gpt-5.6-terra`        |

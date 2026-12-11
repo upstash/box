@@ -145,6 +145,40 @@ describe("MODEL_OPTIONS_BY_AGENT", () => {
     expect(group?.options).toContainEqual({ value, label });
   });
 
+  it.each([
+    [Agent.Codex, "OpenAI", OpenAICodex.GPT_6_3_Astra, "GPT-6.3 Astra"],
+    [Agent.Codex, "OpenAI", OpenAICodex.GPT_6_2_Astra, "GPT-6.2 Astra"],
+    [Agent.Codex, "OpenAI", OpenAICodex.GPT_6_2_Sol, "GPT-6.2 Sol"],
+    [Agent.Codex, "OpenAI", OpenAICodex.GPT_6_1_Terra, "GPT-6.1 Terra"],
+    [Agent.Codex, "OpenRouter", OpenRouterModel.GPT_6_3_Astra, "GPT-6.3 Astra (OR)"],
+    [Agent.Codex, "Vercel AI Gateway", VercelModel.GPT_6_2_Sol, "GPT-6.2 Sol (Vercel)"],
+    [Agent.OpenCode, "OpenAI", OpenCodeModel.GPT_6_3_Astra, "GPT-6.3 Astra"],
+    [Agent.OpenCode, "OpenAI", OpenCodeModel.GPT_6_2_Sol, "GPT-6.2 Sol"],
+    [Agent.OpenCode, "Vercel AI Gateway", VercelModel.GPT_6_1_Terra, "GPT-6.1 Terra (Vercel)"],
+  ])("includes GPT-6.3 / 6.2 / 6.1 Terra for %s via %s", (agent, groupLabel, value, label) => {
+    const group = MODEL_OPTIONS_BY_AGENT[agent].find(({ label }) => label === groupLabel);
+
+    expect(group?.options).toContainEqual({ value, label });
+  });
+
+  it.each([
+    [Agent.ClaudeCode, "OpenRouter", OpenRouterModel.Gemini_4_Neon, "Gemini 4 Neon (OR)"],
+    [
+      Agent.ClaudeCode,
+      "Vercel AI Gateway",
+      VercelModel.Gemini_4_Carbon,
+      "Gemini 4 Carbon (Vercel)",
+    ],
+    [Agent.OpenCode, "OpenRouter", OpenRouterModel.Gemini_4_Hydrogen, "Gemini 4 Hydrogen (OR)"],
+    [Agent.OpenCode, "Vercel AI Gateway", VercelModel.Gemini_4_Neon, "Gemini 4 Neon (Vercel)"],
+    [Agent.OpenCode, "OpenCode — Paid", OpenCodeModel.Zen_Gemini_4_Neon, "Gemini 4 Neon"],
+    [Agent.OpenCode, "OpenCode — Paid", OpenCodeModel.Zen_Kimi_K3_1_Pro, "Kimi K3.1 Pro"],
+  ])("includes Gemini 4 and Kimi K3.1 Pro for %s via %s", (agent, groupLabel, value, label) => {
+    const group = MODEL_OPTIONS_BY_AGENT[agent].find(({ label }) => label === groupLabel);
+
+    expect(group?.options).toContainEqual({ value, label });
+  });
+
   it("offers Neon AI Gateway models to Codex, OpenCode and (Claude only) Claude Code", () => {
     const groupFor = (agent: Agent) =>
       MODEL_OPTIONS_BY_AGENT[agent].find(({ label }) => label === "Neon AI Gateway");
