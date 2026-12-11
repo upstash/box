@@ -117,7 +117,6 @@ describe("Gemini 4 and Kimi K3.1 Pro gateway model identifiers", () => {
 
 describe("Vercel AI Gateway model identifiers", () => {
   it.each([
-    ["Grok Build 0.1", VercelModel.Grok_Build_0_1, "vercel/spacexai/grok-build-0.1"],
     ["Grok 4.7", VercelModel.Grok_4_7, "vercel/spacexai/grok-4.7"],
     ["Grok 4.3", VercelModel.Grok_4_3, "vercel/spacexai/grok-4.3"],
     ["Grok 4.20 Reasoning", VercelModel.Grok_4_20_Reasoning, "vercel/spacexai/grok-4.20-reasoning"],

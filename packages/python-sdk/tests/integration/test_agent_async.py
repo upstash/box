@@ -10,7 +10,7 @@ pytestmark = pytest.mark.integration
 async def test_agent_exec_files_lifecycle(opts):
     box = await AsyncBox.create(
         runtime="node",
-        agent={"harness": Agent.CLAUDE_CODE, "model": ClaudeCode.SONNET_4_5},
+        agent={"harness": Agent.CLAUDE_CODE, "model": ClaudeCode.SONNET_5_5},
         **opts,
     )
     try:

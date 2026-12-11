@@ -212,7 +212,7 @@ async def test_silent_stream_times_out_at_the_deadline_not_a_full_timeout_later(
     # third event (~1.6s total). With it, the run stops at its 1s deadline.
     data = {
         "id": "box-123",
-        "model": "anthropic/claude-sonnet-4-5",
+        "model": "anthropic/claude-sonnet-5-5",
         "agent": "claude-code",
         "status": "idle",
         "created_at": 0,
@@ -291,7 +291,7 @@ def slow_headers_server():
 def _box_at(base_url: str) -> AsyncBox:
     data = {
         "id": "box-123",
-        "model": "anthropic/claude-sonnet-4-5",
+        "model": "anthropic/claude-sonnet-5-5",
         "agent": "claude-code",
         "status": "idle",
         "created_at": 0,

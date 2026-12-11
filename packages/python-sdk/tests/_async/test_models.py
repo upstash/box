@@ -99,7 +99,6 @@ def test_gpt_6_1_sol_model_identifiers():
 
 def test_vercel_gateway_model_identifiers():
     # xAI models moved from the xai/ to the spacexai/ namespace on the gateway.
-    assert VercelModel.GROK_BUILD_0_1.value == "vercel/spacexai/grok-build-0.1"
     assert VercelModel.GROK_4_7.value == "vercel/spacexai/grok-4.7"
     assert VercelModel.GROK_4_3.value == "vercel/spacexai/grok-4.3"
     assert VercelModel.GROK_4_20_REASONING.value == "vercel/spacexai/grok-4.20-reasoning"

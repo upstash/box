@@ -6,7 +6,7 @@ from upstash_box import Agent, Box, ClaudeCode
 def main() -> None:
     box = Box.create(
         runtime="node",
-        agent={"harness": Agent.CLAUDE_CODE, "model": ClaudeCode.SONNET_4_5},
+        agent={"harness": Agent.CLAUDE_CODE, "model": ClaudeCode.SONNET_5_5},
     )
     with box:
         run = box.exec.command("node --version")

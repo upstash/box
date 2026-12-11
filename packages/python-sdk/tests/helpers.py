@@ -18,7 +18,7 @@ TEST_BASE_URL = "https://test.api.example.com"
 
 TEST_BOX_DATA: Dict[str, Any] = {
     "id": "box-123",
-    "model": "anthropic/claude-sonnet-4-5",
+    "model": "anthropic/claude-sonnet-5-5",
     "agent": "claude-code",
     "runtime": "node",
     "status": "running",

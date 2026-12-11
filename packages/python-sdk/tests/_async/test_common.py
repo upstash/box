@@ -78,10 +78,10 @@ def test_append_agent_config_managed():
     body = {}
     append_agent_config_to_body(
         body,
-        {"harness": Agent.CLAUDE_CODE, "model": "anthropic/claude-sonnet-4-5", "api_key": "sk"},
+        {"harness": Agent.CLAUDE_CODE, "model": "anthropic/claude-sonnet-5-5", "api_key": "sk"},
     )
     assert body == {
-        "model": "anthropic/claude-sonnet-4-5",
+        "model": "anthropic/claude-sonnet-5-5",
         "agent": "claude-code",
         "agent_api_key": "sk",
     }
