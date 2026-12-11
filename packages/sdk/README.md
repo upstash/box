@@ -400,8 +400,7 @@ The preferred field in agent config is `harness`, and it is required. Deprecated
 | `ClaudeCode.Opus_4_7`   | `anthropic/claude-opus-4-7`   |
 | `ClaudeCode.Opus_4_5`   | `anthropic/claude-opus-4-5`   |
 | `ClaudeCode.Opus_4_6`   | `anthropic/claude-opus-4-6`   |
-| `ClaudeCode.Sonnet_4`   | `anthropic/claude-sonnet-4`   |
-| `ClaudeCode.Sonnet_4_5` | `anthropic/claude-sonnet-4-5` |
+| `ClaudeCode.Sonnet_5_5` | `anthropic/claude-sonnet-4-5` |
 | `ClaudeCode.Sonnet_4_6` | `anthropic/claude-sonnet-4-6` |
 | `ClaudeCode.Sonnet_5_5` | `anthropic/claude-sonnet-5-5` |
 | `ClaudeCode.Sonnet_5`   | `anthropic/claude-sonnet-5`   |
@@ -412,6 +411,10 @@ The preferred field in agent config is `harness`, and it is required. Deprecated
 
 | Enum                              | Value                          |
 | --------------------------------- | ------------------------------ |
+| `OpenAICodex.GPT_6_3_Astra`       | `openai/gpt-6.3-astra`         |
+| `OpenAICodex.GPT_6_2_Astra`       | `openai/gpt-6.2-astra`         |
+| `OpenAICodex.GPT_6_2_Sol`         | `openai/gpt-6.2-sol`           |
+| `OpenAICodex.GPT_6_1_Terra`       | `openai/gpt-6.1-terra`         |
 | `OpenAICodex.GPT_6_1_Sol`         | `openai/gpt-6.1-sol`           |
 | `OpenAICodex.GPT_6_Astra`         | `openai/gpt-6-astra`           |
 | `OpenAICodex.GPT_6_Sol`           | `openai/gpt-6-sol`             |
@@ -440,19 +443,20 @@ The preferred field in agent config is `harness`, and it is required. Deprecated
 | `OpenRouterModel.Claude_Sonnet_5_5` | `openrouter/anthropic/claude-sonnet-5.5` |
 | `OpenRouterModel.Claude_Sonnet_5`   | `openrouter/anthropic/claude-sonnet-5`   |
 | `OpenRouterModel.Claude_Opus_4_5`   | `openrouter/anthropic/claude-opus-4-5`   |
-| `OpenRouterModel.Claude_Sonnet_4`   | `openrouter/anthropic/claude-sonnet-4`   |
 | `OpenRouterModel.Claude_Haiku_5_5`  | `openrouter/anthropic/claude-haiku-5.5`  |
 | `OpenRouterModel.Claude_Haiku_4_5`  | `openrouter/anthropic/claude-haiku-4-5`  |
-| `OpenRouterModel.DeepSeek_R1`       | `openrouter/deepseek/deepseek-r1`        |
-| `OpenRouterModel.Gemini_2_5_Pro`    | `openrouter/google/gemini-2.5-pro`       |
-| `OpenRouterModel.Gemini_2_5_Flash`  | `openrouter/google/gemini-2.5-flash`     |
+| `OpenRouterModel.Gemini_4_Neon`     | `openrouter/google/gemini-4-neon`        |
+| `OpenRouterModel.Gemini_4_Carbon`   | `openrouter/google/gemini-4-carbon`      |
+| `OpenRouterModel.Gemini_4_Hydrogen` | `openrouter/google/gemini-4-hydrogen`    |
+| `OpenRouterModel.GPT_6_3_Astra`     | `openrouter/openai/gpt-6.3-astra`        |
+| `OpenRouterModel.GPT_6_2_Astra`     | `openrouter/openai/gpt-6.2-astra`        |
+| `OpenRouterModel.GPT_6_2_Sol`       | `openrouter/openai/gpt-6.2-sol`          |
+| `OpenRouterModel.GPT_6_1_Terra`     | `openrouter/openai/gpt-6.1-terra`        |
 | `OpenRouterModel.GPT_6_1_Sol`       | `openrouter/openai/gpt-6.1-sol`          |
 | `OpenRouterModel.GPT_5_6_Sol`       | `openrouter/openai/gpt-5.6-sol`          |
 | `OpenRouterModel.GPT_5_6_Terra`     | `openrouter/openai/gpt-5.6-terra`        |
 | `OpenRouterModel.GPT_5_6_Luna`      | `openrouter/openai/gpt-5.6-luna`         |
 | `OpenRouterModel.GPT_4_1`           | `openrouter/openai/gpt-4.1`              |
-| `OpenRouterModel.O3`                | `openrouter/openai/o3`                   |
-| `OpenRouterModel.O4_Mini`           | `openrouter/openai/o4-mini`              |
 
 ### Antigravity
 

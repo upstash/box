@@ -25,7 +25,7 @@ async function main() {
     runtime: "node",
     agent: {
       harness: Agent.ClaudeCode,
-      model: "anthropic/claude-sonnet-4-5",
+      model: "anthropic/claude-sonnet-5-5",
       apiKey: process.env.CLAUDE_KEY!,
     },
   });
@@ -76,7 +76,7 @@ async function main() {
     runtime: "node", // todo remove
     agent: {
       harness: Agent.ClaudeCode,
-      model: "anthropic/claude-sonnet-4-5",
+      model: "anthropic/claude-sonnet-5-5",
       apiKey: process.env.CLAUDE_KEY!,
     },
   });

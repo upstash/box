@@ -67,7 +67,7 @@ function buildPrompt(base) {
 }
 
 const prompt = readArg("-p");
-// Strip provider prefix (e.g. "anthropic/claude-sonnet-4-5" → "claude-sonnet-4-5")
+// Strip provider prefix (e.g. "anthropic/claude-sonnet-5-5" → "claude-sonnet-5-5")
 const rawModel = readArg("--model", "");
 const model = rawModel.includes("/") ? rawModel.split("/").slice(1).join("/") : rawModel;
 const sessionId = readArg("--session") || randomUUID();
@@ -241,7 +241,7 @@ const box = await Box.create({
   runtime: "node",
   agent: {
     harness: Agent.Custom,
-    model: "anthropic/claude-sonnet-4-5",
+    model: "anthropic/claude-sonnet-5-5",
     customHarness: {
       command: "node",
       args: ["/workspace/home/custom-goose-agent.mjs"],

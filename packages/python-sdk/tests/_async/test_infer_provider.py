@@ -22,7 +22,7 @@ def test_openai_prefix():
 
 
 def test_anthropic_prefix():
-    assert infer_default_provider("anthropic/claude-sonnet-4-5") == Agent.CLAUDE_CODE
+    assert infer_default_provider("anthropic/claude-sonnet-5-5") == Agent.CLAUDE_CODE
 
 
 def test_cursor_prefix():

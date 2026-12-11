@@ -82,9 +82,41 @@ describe("GPT-6.1 Sol model identifiers", () => {
   });
 });
 
+describe("GPT-6.3 Astra, GPT-6.2 and GPT-6.1 Terra model identifiers", () => {
+  it.each([
+    ["OpenAI 6.3 Astra", OpenAICodex.GPT_6_3_Astra, "openai/gpt-6.3-astra"],
+    ["OpenAI 6.2 Astra", OpenAICodex.GPT_6_2_Astra, "openai/gpt-6.2-astra"],
+    ["OpenAI 6.2 Sol", OpenAICodex.GPT_6_2_Sol, "openai/gpt-6.2-sol"],
+    ["OpenAI 6.1 Terra", OpenAICodex.GPT_6_1_Terra, "openai/gpt-6.1-terra"],
+    ["OpenRouter 6.3 Astra", OpenRouterModel.GPT_6_3_Astra, "openrouter/openai/gpt-6.3-astra"],
+    ["OpenRouter 6.1 Terra", OpenRouterModel.GPT_6_1_Terra, "openrouter/openai/gpt-6.1-terra"],
+    ["Vercel 6.3 Astra", VercelModel.GPT_6_3_Astra, "vercel/openai/gpt-6.3-astra"],
+    ["Vercel 6.2 Sol", VercelModel.GPT_6_2_Sol, "vercel/openai/gpt-6.2-sol"],
+    ["OpenCode 6.3 Astra", OpenCodeModel.GPT_6_3_Astra, "opencode/gpt-6.3-astra"],
+    ["OpenCode 6.2 Astra", OpenCodeModel.GPT_6_2_Astra, "opencode/gpt-6.2-astra"],
+  ])("exposes the %s model", (_provider, model, expected) => {
+    expect(model).toBe(expected);
+  });
+});
+
+describe("Gemini 4 and Kimi K3.1 Pro gateway model identifiers", () => {
+  it.each([
+    ["OpenRouter Gemini 4 Neon", OpenRouterModel.Gemini_4_Neon, "openrouter/google/gemini-4-neon"],
+    [
+      "OpenRouter Gemini 4 Hydrogen",
+      OpenRouterModel.Gemini_4_Hydrogen,
+      "openrouter/google/gemini-4-hydrogen",
+    ],
+    ["Vercel Gemini 4 Carbon", VercelModel.Gemini_4_Carbon, "vercel/google/gemini-4-carbon"],
+    ["Zen Gemini 4 Neon", OpenCodeModel.Zen_Gemini_4_Neon, "opencode/gemini-4-neon"],
+    ["Zen Kimi K3.1 Pro", OpenCodeModel.Zen_Kimi_K3_1_Pro, "opencode/kimi-k3.1-pro"],
+  ])("exposes the %s model", (_provider, model, expected) => {
+    expect(model).toBe(expected);
+  });
+});
+
 describe("Vercel AI Gateway model identifiers", () => {
   it.each([
-    ["Grok Build 0.1", VercelModel.Grok_Build_0_1, "vercel/spacexai/grok-build-0.1"],
     ["Grok 4.7", VercelModel.Grok_4_7, "vercel/spacexai/grok-4.7"],
     ["Grok 4.3", VercelModel.Grok_4_3, "vercel/spacexai/grok-4.3"],
     ["Grok 4.20 Reasoning", VercelModel.Grok_4_20_Reasoning, "vercel/spacexai/grok-4.20-reasoning"],

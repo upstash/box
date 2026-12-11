@@ -8,7 +8,7 @@ const box = await Box.create({
   runtime: "node",
   agent: {
     harness: Agent.ClaudeCode,
-    model: "anthropic/claude-sonnet-4-5",
+    model: "anthropic/claude-sonnet-5-5",
     apiKey: process.env.CLAUDE_KEY!,
   },
   // Context7 skills — give the agent domain expertise

@@ -211,7 +211,7 @@ async def main():
     async def run(ctx, emit):
         _register_tool_events(emit)  # surfaces every tool call (local + MCP)
 
-        model = ctx.model or "anthropic/claude-sonnet-4-5"
+        model = ctx.model or "anthropic/claude-sonnet-5-5"
         llm = LLM(model=model, **_llm_settings())
 
         @tool("list_directory")
@@ -295,7 +295,7 @@ async def main() -> None:
         runtime="python",
         agent={
             "harness": Agent.CUSTOM,
-            "model": "anthropic/claude-sonnet-4-5",
+            "model": "anthropic/claude-sonnet-5-5",
             "custom_harness": {
                 "command": "python",
                 "args": ["/workspace/home/custom_crewai_agent.py"],

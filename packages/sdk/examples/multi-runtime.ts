@@ -18,7 +18,7 @@ const boxes = await Promise.all(
       runtime,
       agent: {
         harness: Agent.ClaudeCode,
-        model: "anthropic/claude-sonnet-4-5",
+        model: "anthropic/claude-sonnet-5-5",
         apiKey: process.env.ANTHROPIC_API_KEY,
       },
     }),

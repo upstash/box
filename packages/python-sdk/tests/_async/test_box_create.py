@@ -17,14 +17,14 @@ async def test_create_basic():
     route = respx.post(CREATE_URL).mock(return_value=httpx.Response(200, json=TEST_BOX_DATA))
     box = await AsyncBox.create(
         runtime="node",
-        agent={"harness": Agent.CLAUDE_CODE, "model": "anthropic/claude-sonnet-4-5"},
+        agent={"harness": Agent.CLAUDE_CODE, "model": "anthropic/claude-sonnet-5-5"},
         **_opts(),
     )
     assert box.id == "box-123"
     body = last_json_body(route)
     assert body["runtime"] == "node"
     assert body["agent"] == "claude-code"
-    assert body["model"] == "anthropic/claude-sonnet-4-5"
+    assert body["model"] == "anthropic/claude-sonnet-5-5"
     await box.aclose()
 
 
@@ -65,7 +65,7 @@ async def test_create_with_labels():
     route = respx.post(CREATE_URL).mock(return_value=httpx.Response(200, json=TEST_BOX_DATA))
     box = await AsyncBox.create(
         labels=["beta", "x-team"],
-        agent={"harness": Agent.CLAUDE_CODE, "model": "anthropic/claude-sonnet-4-5"},
+        agent={"harness": Agent.CLAUDE_CODE, "model": "anthropic/claude-sonnet-5-5"},
         **_opts(),
     )
     assert last_json_body(route)["labels"] == ["beta", "x-team"]
@@ -81,7 +81,7 @@ async def test_create_with_stored_key_and_options():
         init_command="npm run dev",
         agent={
             "harness": Agent.CLAUDE_CODE,
-            "model": "anthropic/claude-sonnet-4-5",
+            "model": "anthropic/claude-sonnet-5-5",
             "api_key": BoxApiKey.STORED_KEY,
         },
         git={"token": "ght", "user_name": "Jane", "user_email": "jane@example.com"},
@@ -111,7 +111,7 @@ async def test_create_polls_until_ready():
     respx.post(CREATE_URL).mock(return_value=httpx.Response(200, json=creating))
     respx.get(f"{CREATE_URL}/box-123").mock(return_value=httpx.Response(200, json=TEST_BOX_DATA))
     box = await AsyncBox.create(
-        agent={"harness": Agent.CLAUDE_CODE, "model": "anthropic/claude-sonnet-4-5"},
+        agent={"harness": Agent.CLAUDE_CODE, "model": "anthropic/claude-sonnet-5-5"},
         **_opts(),
     )
     assert box.id == "box-123"
@@ -125,7 +125,7 @@ async def test_create_error_status_raises():
     )
     with pytest.raises(BoxError, match="Box creation failed"):
         await AsyncBox.create(
-            agent={"harness": Agent.CLAUDE_CODE, "model": "anthropic/claude-sonnet-4-5"},
+            agent={"harness": Agent.CLAUDE_CODE, "model": "anthropic/claude-sonnet-5-5"},
             **_opts(),
         )
 
@@ -158,14 +158,14 @@ async def test_create_sends_browser_flag_and_omits_it_otherwise():
     route = respx.post(CREATE_URL).mock(return_value=httpx.Response(200, json=TEST_BOX_DATA))
     box = await AsyncBox.create(
         browser=True,
-        agent={"harness": Agent.CLAUDE_CODE, "model": "anthropic/claude-sonnet-4-5"},
+        agent={"harness": Agent.CLAUDE_CODE, "model": "anthropic/claude-sonnet-5-5"},
         **_opts(),
     )
     assert last_json_body(route)["browser"] is True
     await box.aclose()
 
     box = await AsyncBox.create(
-        agent={"harness": Agent.CLAUDE_CODE, "model": "anthropic/claude-sonnet-4-5"},
+        agent={"harness": Agent.CLAUDE_CODE, "model": "anthropic/claude-sonnet-5-5"},
         **_opts(),
     )
     assert "browser" not in last_json_body(route)

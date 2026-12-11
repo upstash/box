@@ -4,6 +4,21 @@ All notable changes to `upstash-box` (Python) are documented here.
 
 ## Unreleased
 
+- Remove models their providers no longer serve. Every run on them already
+  failed: ``ClaudeCode.SONNET_4`` and ``SONNET_4_5`` (retired by Anthropic on
+  2026-06-15 and 2026-11-30), ``OpenRouterModel.CLAUDE_SONNET_4``,
+  ``DEEPSEEK_R1``, ``GEMINI_2_5_PRO``, ``GEMINI_2_5_FLASH``, ``O3`` and
+  ``O4_MINI`` ("no longer available on OpenRouter"), and
+  ``VercelModel.GROK_BUILD_0_1`` (not found on the gateway). Examples and
+  integration tests now use ``ClaudeCode.SONNET_5_5``.
+- ``ClaudeCode.OPUS_4_5`` is deprecated: Anthropic retires it on 2027-01-22.
+
+- Add GPT-6.3 Astra, GPT-6.2 Astra and GPT-6.2 Sol to `OpenAICodex`,
+  `OpenRouterModel`, `VercelModel` and `OpenCodeModel`, and GPT-6.1 Terra to
+  `OpenAICodex`, `OpenRouterModel` and `VercelModel`.
+- Add Gemini 4 Neon, Carbon and Hydrogen to `OpenRouterModel`, `VercelModel`
+  and `OpenCodeModel` (Zen), and Kimi K3.1 Pro to `OpenCodeModel` (Zen).
+
 ## 0.4.3
 
 - Rename the Gemini harness to Antigravity, after the Google Antigravity CLI

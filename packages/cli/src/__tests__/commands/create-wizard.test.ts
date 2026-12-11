@@ -36,7 +36,7 @@ describe("createWizard", () => {
       .mockResolvedValueOnce("python") // runtime
       .mockResolvedValueOnce("agent") // action: configure agent
       .mockResolvedValueOnce("claude-code") // provider
-      .mockResolvedValueOnce("anthropic/claude-sonnet-4-5") // model
+      .mockResolvedValueOnce("anthropic/claude-sonnet-5-5") // model
       .mockResolvedValueOnce("stored") // API key option
       .mockResolvedValueOnce("create"); // action: create
 
@@ -44,7 +44,7 @@ describe("createWizard", () => {
 
     expect(result).toEqual({
       runtime: "python",
-      agentModel: "anthropic/claude-sonnet-4-5",
+      agentModel: "anthropic/claude-sonnet-5-5",
       agentProvider: "claude-code",
       agentApiKey: "stored",
     });
@@ -199,7 +199,7 @@ describe("createWizard", () => {
       .mockResolvedValueOnce("node") // runtime
       .mockResolvedValueOnce("agent") // action: configure agent
       .mockResolvedValueOnce("claude-code") // provider
-      .mockResolvedValueOnce("anthropic/claude-sonnet-4-5") // model
+      .mockResolvedValueOnce("anthropic/claude-sonnet-5-5") // model
       .mockResolvedValueOnce("custom") // API key option
       .mockResolvedValueOnce("create"); // action: create
 
