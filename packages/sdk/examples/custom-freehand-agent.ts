@@ -8,7 +8,7 @@ import { Agent, Box } from "@upstash/box";
 // Box sessions map to Freehand sessions (`--resume`). A Freehand session stays
 // in the folder it started in, so a follow-up after box.cd() still runs there.
 //
-// Pass the API key for the provider you use:
+// Pass only the API key for the provider you use:
 //   Anthropic → ANTHROPIC_API_KEY  (model "anthropic/claude-sonnet-5-5")
 //   OpenAI    → OPENAI_API_KEY     (model "openai/gpt-6.1-sol")
 //
@@ -112,6 +112,10 @@ function agentOptions() {
   }
 }
 
+function sessionTotals(id) {
+  try { return JSON.parse(readFileSync(FREEHAND_HOME + "/sessions/" + id + "/.state/meta.json", "utf-8")); } catch { return {}; }
+}
+
 if (process.env.JSON_SCHEMA) console.error("[freehand] Warning: JSON_SCHEMA is not supported by the Freehand harness");
 
 const usage = { input_tokens: 0, output_tokens: 0, cached_input_tokens: 0, total_cost_usd: 0 };
@@ -120,20 +124,28 @@ let sessionId = resume ?? "";
 try {
   // Freehand has no project config; each run writes the user config it needs
   mkdirSync(FREEHAND_HOME, { recursive: true });
+  const options = agentOptions();
   writeFileSync(FREEHAND_HOME + "/config.json", JSON.stringify({
     ...providerConfig(),
     mcp_servers: mcpServers(),
-    ...agentOptions(),
+    ...options,
   }, null, 2));
 
-  const args = ["--json", ...(resume ? ["--resume", resume] : []), "-p", buildPrompt(prompt)];
-  const fh = spawn(FREEHAND_BIN, args, { cwd: WORK_DIR, stdio: ["ignore", "pipe", "pipe"] });
+  // Freehand reports the session's running totals; remember them to report this run only
+  const before = resume ? sessionTotals(resume) : {};
+
+  // A resumed session keeps its own config, but takes --effort from the command line.
+  // The prompt goes through stdin: it can be larger than one argument may be, or look like a flag.
+  const args = ["--json", ...(resume ? ["--resume", resume] : []),
+    ...(options.reasoning_effort ? ["--effort", options.reasoning_effort] : []), "-p", "-"];
+  const fh = spawn(FREEHAND_BIN, args, { cwd: WORK_DIR, stdio: ["pipe", "pipe", "pipe"] });
+  fh.stdin.on("error", () => {});
+  fh.stdin.end(buildPrompt(prompt));
 
   let stderr = "";
   fh.stderr.on("data", (d) => { stderr = (stderr + d).slice(-4000); });
   process.on("SIGTERM", () => fh.kill("SIGTERM"));
 
-  let output = "";
   let result;
   // Freehand's tool events carry no id; tool_end closes the oldest open call of that name
   const open = [];
@@ -144,13 +156,10 @@ try {
     if (e.type === "session") {
       sessionId = e.id;
     } else if (e.type === "text") {
-      output += e.delta;
       emit("text", { text: e.delta });
-    } else if (e.type === "thinking" && e.delta) {
+    } else if (e.type === "reasoning" && e.delta) {
       emit("thinking", { text: e.delta });
     } else if (e.type === "tool_start") {
-      // Keep only the text after the last tool call as the run's output
-      output = "";
       const toolCallId = randomUUID();
       open.push({ name: e.name, toolCallId });
       emit("tool", { name: e.name, toolCallId, input: e.args ?? {} });
@@ -171,10 +180,11 @@ try {
 
   // Freehand's input_tokens include cache reads and writes; Box counts reads separately
   const u = result?.usage ?? {};
-  usage.cached_input_tokens = u.cached_tokens ?? 0;
-  usage.input_tokens = Math.max(0, (u.input_tokens ?? 0) - usage.cached_input_tokens);
-  usage.output_tokens = u.output_tokens ?? 0;
-  usage.total_cost_usd = u.cost_usd ?? 0;
+  const delta = (k) => Math.max(0, (u[k] ?? 0) - (before[k] ?? 0));
+  usage.cached_input_tokens = delta("cached_tokens");
+  usage.input_tokens = Math.max(0, delta("input_tokens") - usage.cached_input_tokens);
+  usage.output_tokens = delta("output_tokens");
+  usage.total_cost_usd = delta("cost_usd");
 
   // "done" (a new session) and "replied" (a resumed one) end with an answer; any
   // other status (error, stopped_max_turns, stopped_refusal...) is a stop
@@ -183,7 +193,8 @@ try {
     const reason = result?.summary || stderr.trim().split("\n").slice(-5).join("\n");
     throw new Error("Freehand stopped (" + (result?.status ?? "exit " + code) + "): " + reason);
   }
-  await emit("done", { output: (output.trim() || result.summary || "").trim(), ...usage, session_id: sessionId });
+  // The summary is Freehand's final reply; streamed text can include attempts it retried
+  await emit("done", { output: (result.summary ?? "").trim(), ...usage, session_id: sessionId });
   process.exit(0);
 } catch (error) {
   await emit("error", { error: error instanceof Error ? error.message : String(error), ...usage, session_id: sessionId });
@@ -204,9 +215,9 @@ const box = await Box.create({
       protocol: "box-sse-v1",
     },
   },
+  // Only the selected provider's key: Freehand passes its keys on to the model's commands
   env: {
-    ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY ?? "",
-    OPENAI_API_KEY: process.env.OPENAI_API_KEY ?? "",
+    ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY!,
   },
 });
 
