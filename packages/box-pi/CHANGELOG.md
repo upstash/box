@@ -1,5 +1,12 @@
 # @upstash/box-pi
 
+## 0.1.21
+
+### Patch Changes
+
+- Updated dependencies [004ed3b]
+  - @upstash/box@0.8.4
+
 ## 0.1.20
 
 ### Patch Changes
