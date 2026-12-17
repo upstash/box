@@ -9,7 +9,7 @@ import { Box, Agent } from "@upstash/box";
 
 const agentConfig = {
   harness: Agent.ClaudeCode as const,
-  model: "anthropic/claude-sonnet-4-5" as const,
+  model: "anthropic/claude-sonnet-5-5" as const,
   apiKey: process.env.ANTHROPIC_API_KEY!,
 };
 

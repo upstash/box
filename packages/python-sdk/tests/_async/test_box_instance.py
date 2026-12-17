@@ -17,7 +17,7 @@ async def test_properties_from_box_data():
 @respx.mock
 async def test_model_config_shape():
     box = await make_async_box(respx.mock)
-    assert box.model_config == {"harness": "claude-code", "model": "anthropic/claude-sonnet-4-5"}
+    assert box.model_config == {"harness": "claude-code", "model": "anthropic/claude-sonnet-5-5"}
     await box.aclose()
 
 

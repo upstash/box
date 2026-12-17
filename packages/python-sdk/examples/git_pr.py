@@ -9,7 +9,7 @@ from upstash_box import Agent, AsyncBox, ClaudeCode
 async def main() -> None:
     box = await AsyncBox.create(
         runtime="node",
-        agent={"harness": Agent.CLAUDE_CODE, "model": ClaudeCode.SONNET_4_5},
+        agent={"harness": Agent.CLAUDE_CODE, "model": ClaudeCode.SONNET_5_5},
         git={"token": os.environ["GITHUB_TOKEN"]},
     )
     async with box:

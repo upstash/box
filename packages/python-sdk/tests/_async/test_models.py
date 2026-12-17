@@ -72,6 +72,24 @@ def test_gpt_6_sol_and_luna_model_identifiers():
     assert OpenCodeModel.GPT_6_LUNA.value == "opencode/gpt-6-luna"
 
 
+def test_gpt_6_3_6_2_and_6_1_terra_model_identifiers():
+    assert OpenAICodex.GPT_6_3_ASTRA.value == "openai/gpt-6.3-astra"
+    assert OpenAICodex.GPT_6_2_ASTRA.value == "openai/gpt-6.2-astra"
+    assert OpenAICodex.GPT_6_2_SOL.value == "openai/gpt-6.2-sol"
+    assert OpenAICodex.GPT_6_1_TERRA.value == "openai/gpt-6.1-terra"
+    assert OpenRouterModel.GPT_6_3_ASTRA.value == "openrouter/openai/gpt-6.3-astra"
+    assert VercelModel.GPT_6_1_TERRA.value == "vercel/openai/gpt-6.1-terra"
+    assert OpenCodeModel.GPT_6_3_ASTRA.value == "opencode/gpt-6.3-astra"
+    assert not hasattr(OpenCodeModel, "GPT_6_1_TERRA")
+
+
+def test_gemini_4_and_kimi_k3_1_gateway_model_identifiers():
+    assert OpenRouterModel.GEMINI_4_NEON.value == "openrouter/google/gemini-4-neon"
+    assert VercelModel.GEMINI_4_CARBON.value == "vercel/google/gemini-4-carbon"
+    assert OpenCodeModel.ZEN_GEMINI_4_HYDROGEN.value == "opencode/gemini-4-hydrogen"
+    assert OpenCodeModel.ZEN_KIMI_K3_1_PRO.value == "opencode/kimi-k3.1-pro"
+
+
 def test_gpt_6_1_sol_model_identifiers():
     assert OpenAICodex.GPT_6_1_SOL.value == "openai/gpt-6.1-sol"
     assert OpenRouterModel.GPT_6_1_SOL.value == "openrouter/openai/gpt-6.1-sol"
@@ -81,7 +99,6 @@ def test_gpt_6_1_sol_model_identifiers():
 
 def test_vercel_gateway_model_identifiers():
     # xAI models moved from the xai/ to the spacexai/ namespace on the gateway.
-    assert VercelModel.GROK_BUILD_0_1.value == "vercel/spacexai/grok-build-0.1"
     assert VercelModel.GROK_4_7.value == "vercel/spacexai/grok-4.7"
     assert VercelModel.GROK_4_3.value == "vercel/spacexai/grok-4.3"
     assert VercelModel.GROK_4_20_REASONING.value == "vercel/spacexai/grok-4.20-reasoning"

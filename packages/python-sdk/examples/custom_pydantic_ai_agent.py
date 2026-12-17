@@ -225,7 +225,7 @@ def _usage_val(usage, *names):
 
 async def main():
     async def handler(ctx, emit):
-        model = ctx.model or "anthropic:claude-sonnet-4-5"
+        model = ctx.model or "anthropic:claude-sonnet-5-5"
         # No --session on the first turn; mint one and report it back in `done`
         # so Box hands it to us as --session on the next turn.
         session_id = ctx.session_id or uuid.uuid4().hex
@@ -348,7 +348,7 @@ async def main() -> None:
         runtime="python",
         agent={
             "harness": Agent.CUSTOM,
-            "model": "anthropic:claude-sonnet-4-5",
+            "model": "anthropic:claude-sonnet-5-5",
             "custom_harness": {
                 "command": "python",
                 "args": ["/workspace/home/custom_pydantic_ai_agent.py"],

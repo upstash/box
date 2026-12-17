@@ -35,7 +35,7 @@ def _opts():
 def test_create_and_transport_close():
     respx.post(f"{TEST_BASE_URL}/v2/box").mock(return_value=httpx.Response(200, json=TEST_BOX_DATA))
     box = Box.create(
-        agent={"harness": "claude-code", "model": "anthropic/claude-sonnet-4-5"}, **_opts()
+        agent={"harness": "claude-code", "model": "anthropic/claude-sonnet-5-5"}, **_opts()
     )
     assert box.id == "box-123"
     with box:

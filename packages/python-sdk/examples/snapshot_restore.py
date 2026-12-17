@@ -8,7 +8,7 @@ from upstash_box import Agent, AsyncBox, ClaudeCode
 async def main() -> None:
     box = await AsyncBox.create(
         runtime="node",
-        agent={"harness": Agent.CLAUDE_CODE, "model": ClaudeCode.SONNET_4_5},
+        agent={"harness": Agent.CLAUDE_CODE, "model": ClaudeCode.SONNET_5_5},
     )
     async with box:
         await box.files.write(path="state.txt", content="checkpoint data")

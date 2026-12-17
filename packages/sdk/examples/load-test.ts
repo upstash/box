@@ -17,7 +17,7 @@ async function createAndRun(index: number): Promise<{ id: string; status: string
       runtime: "node",
       agent: {
         harness: Agent.ClaudeCode,
-        model: "anthropic/claude-sonnet-4-5",
+        model: "anthropic/claude-sonnet-5-5",
         apiKey: process.env.CLAUDE_KEY!,
       },
     });

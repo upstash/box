@@ -6,12 +6,12 @@ import type { BoxData, BoxConfig } from "../types.js";
 export const TEST_CONFIG: BoxConfig = {
   apiKey: "test-api-key",
   baseUrl: "https://test.api.example.com",
-  agent: { runner: Agent.ClaudeCode, model: ClaudeCode.Sonnet_4_5, apiKey: "test-agent-key" },
+  agent: { runner: Agent.ClaudeCode, model: ClaudeCode.Sonnet_5_5, apiKey: "test-agent-key" },
 };
 
 export const TEST_BOX_DATA: Partial<BoxData> = {
   id: "box-123",
-  model: "anthropic/claude-sonnet-4-5",
+  model: "anthropic/claude-sonnet-5-5",
   runtime: "node",
   status: "running",
   created_at: 1672531200,

@@ -473,7 +473,7 @@ export class StreamRun<T = string, C = Chunk> extends Run<T> implements AsyncIte
  *
  * const box = await Box.create({
  *   runtime: "node",
- *   agent: { harness: Agent.ClaudeCode, model: ClaudeCode.Sonnet_4_5, apiKey: process.env.CLAUDE_KEY! },
+ *   agent: { harness: Agent.ClaudeCode, model: ClaudeCode.Sonnet_5_5, apiKey: process.env.CLAUDE_KEY! },
  * });
  *
  * // Non-streaming
@@ -1099,7 +1099,7 @@ export class Box<TProvider = unknown> {
       run<T>(options: RunOptions<T>): Promise<Run<T | string>> {
         if (!self._isAgentConfigured) {
           throw new BoxError(
-            'No agent configured. Pass an `agent` option to Box.create() to use box.agent.run().\n\nExample:\n  await Box.create({ agent: { harness: Agent.ClaudeCode, model: ClaudeCode.Sonnet_4_5, apiKey: "sk-..." } })',
+            'No agent configured. Pass an `agent` option to Box.create() to use box.agent.run().\n\nExample:\n  await Box.create({ agent: { harness: Agent.ClaudeCode, model: ClaudeCode.Sonnet_5_5, apiKey: "sk-..." } })',
           );
         }
         return self._run(options);
@@ -1107,7 +1107,7 @@ export class Box<TProvider = unknown> {
       stream(options: StreamOptions): Promise<StreamRun<string, Chunk>> {
         if (!self._isAgentConfigured) {
           throw new BoxError(
-            'No agent configured. Pass an `agent` option to Box.create() to use box.agent.stream().\n\nExample:\n  await Box.create({ agent: { harness: Agent.ClaudeCode, model: ClaudeCode.Sonnet_4_5, apiKey: "sk-..." } })',
+            'No agent configured. Pass an `agent` option to Box.create() to use box.agent.stream().\n\nExample:\n  await Box.create({ agent: { harness: Agent.ClaudeCode, model: ClaudeCode.Sonnet_5_5, apiKey: "sk-..." } })',
           );
         }
         return self._stream(options);

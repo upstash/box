@@ -8,7 +8,7 @@ describe.skipIf(!UPSTASH_BOX_API_KEY)("configureModel", () => {
   beforeAll(async () => {
     box = await Box.create({
       apiKey: UPSTASH_BOX_API_KEY!,
-      agent: { provider: Agent.ClaudeCode, model: ClaudeCode.Sonnet_4_5 },
+      agent: { provider: Agent.ClaudeCode, model: ClaudeCode.Sonnet_5_5 },
     });
   });
 
@@ -22,7 +22,7 @@ describe.skipIf(!UPSTASH_BOX_API_KEY)("configureModel", () => {
 
   it("starts with the initial model config", () => {
     const config = box.modelConfig;
-    expect(config.model).toBe(ClaudeCode.Sonnet_4_5);
+    expect(config.model).toBe(ClaudeCode.Sonnet_5_5);
     expect(config.provider).toBe(Agent.ClaudeCode);
     expect(config.runner).toBe(Agent.ClaudeCode);
   });
@@ -42,10 +42,10 @@ describe.skipIf(!UPSTASH_BOX_API_KEY)("configureModel", () => {
   });
 
   it("changes back to Sonnet", async () => {
-    await box.configureModel(ClaudeCode.Sonnet_4_5);
+    await box.configureModel(ClaudeCode.Sonnet_5_5);
 
     const config = box.modelConfig;
-    expect(config.model).toBe(ClaudeCode.Sonnet_4_5);
+    expect(config.model).toBe(ClaudeCode.Sonnet_5_5);
   });
 
   it("reconnected box reflects server model", async () => {

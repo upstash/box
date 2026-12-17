@@ -59,7 +59,7 @@ describe("createCommand", () => {
 
     await createCommand({
       token: "my-key",
-      agentModel: "anthropic/claude-sonnet-4-5",
+      agentModel: "anthropic/claude-sonnet-5-5",
       agentHarness: "claude-code",
       agentApiKey: "agent-key",
     });
@@ -69,7 +69,7 @@ describe("createCommand", () => {
         apiKey: "my-key",
         agent: {
           harness: "claude-code",
-          model: "anthropic/claude-sonnet-4-5",
+          model: "anthropic/claude-sonnet-5-5",
           apiKey: "agent-key",
         },
       }),
@@ -308,7 +308,7 @@ describe("createCommand", () => {
       vi.mocked(Box.create).mockResolvedValueOnce(mockBox as any);
       vi.mocked(createWizard).mockResolvedValueOnce({
         runtime: "python",
-        agentModel: "anthropic/claude-sonnet-4-5",
+        agentModel: "anthropic/claude-sonnet-5-5",
         agentHarness: "claude-code",
       });
 
@@ -322,7 +322,7 @@ describe("createCommand", () => {
           runtime: "python",
           agent: expect.objectContaining({
             harness: "claude-code",
-            model: "anthropic/claude-sonnet-4-5",
+            model: "anthropic/claude-sonnet-5-5",
           }),
         }),
       );
@@ -358,7 +358,7 @@ describe("createCommand", () => {
 
       await createCommand({
         token: "key",
-        agentModel: "anthropic/claude-sonnet-4-5",
+        agentModel: "anthropic/claude-sonnet-5-5",
         agentHarness: "claude-code",
       });
 

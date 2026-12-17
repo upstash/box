@@ -12,7 +12,7 @@ pytestmark = pytest.mark.integration
 def test_sync_create_exec_agent_stream_delete(opts, tmp_path):
     box = Box.create(
         runtime="node",
-        agent={"harness": Agent.CLAUDE_CODE, "model": ClaudeCode.SONNET_4_5},
+        agent={"harness": Agent.CLAUDE_CODE, "model": ClaudeCode.SONNET_5_5},
         **opts,
     )
     try:

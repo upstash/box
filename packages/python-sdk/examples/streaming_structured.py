@@ -14,7 +14,7 @@ class Analysis(BaseModel):
 
 async def main() -> None:
     box = await AsyncBox.create(
-        agent={"harness": Agent.CLAUDE_CODE, "model": ClaudeCode.SONNET_4_5},
+        agent={"harness": Agent.CLAUDE_CODE, "model": ClaudeCode.SONNET_5_5},
     )
     async with box:
         # Streaming
