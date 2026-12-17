@@ -400,7 +400,6 @@ The preferred field in agent config is `harness`, and it is required. Deprecated
 | `ClaudeCode.Opus_4_7`   | `anthropic/claude-opus-4-7`   |
 | `ClaudeCode.Opus_4_5`   | `anthropic/claude-opus-4-5`   |
 | `ClaudeCode.Opus_4_6`   | `anthropic/claude-opus-4-6`   |
-| `ClaudeCode.Sonnet_5_5` | `anthropic/claude-sonnet-4-5` |
 | `ClaudeCode.Sonnet_4_6` | `anthropic/claude-sonnet-4-6` |
 | `ClaudeCode.Sonnet_5_5` | `anthropic/claude-sonnet-5-5` |
 | `ClaudeCode.Sonnet_5`   | `anthropic/claude-sonnet-5`   |
