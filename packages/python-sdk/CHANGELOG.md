@@ -4,6 +4,8 @@ All notable changes to `upstash-box` (Python) are documented here.
 
 ## Unreleased
 
+- Reject invalid resource IDs before sending requests, including schedule operations.
+
 - Remove models their providers no longer serve. Every run on them already
   failed: ``ClaudeCode.SONNET_4`` and ``SONNET_4_5`` (retired by Anthropic on
   2026-06-15 and 2026-11-30), ``OpenRouterModel.CLAUDE_SONNET_4``,

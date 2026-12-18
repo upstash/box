@@ -196,6 +196,7 @@ class Run(Generic[T]):
     def cancel(self) -> None:
         """Cancel the run. An open stream is closed locally first, so iterating
         a cancelled ``StreamRun`` raises ``BoxError`` instead of continuing."""
+        run_id = common.require_path_id(self._id)
         self._cancel_requested = True
         opening = self._opening
         if opening is not None:
@@ -207,7 +208,7 @@ class Run(Generic[T]):
             except Exception:
                 pass
         try:
-            self._box._request("POST", f"/v2/box/{self._box.id}/runs/{self._id}/cancel")
+            self._box._request("POST", f"/v2/box/{self._box.id}/runs/{run_id}/cancel")
         except Exception:
             pass
         self._status = "cancelled"
@@ -615,7 +616,7 @@ class Tab:
     def __init__(self, box: "Box", init: Mapping[str, Any]) -> None:
         self._box = box
         #: CDP target id of this tab.
-        self.id: str = init["id"]
+        self.id: str = common.require_path_id(init["id"])
         #: Last known URL of this tab (from create/list_tabs; not live).
         self.url: Optional[str] = init.get("url")
         #: Last known title of this tab (from create/list_tabs; not live).
@@ -847,7 +848,7 @@ class Box(Generic[T]):
     """A sandboxed AI coding environment."""
 
     def __init__(self, data: Dict[str, Any], config: Dict[str, Any]) -> None:
-        self.id = data["id"]
+        self.id = common.require_path_id(data["id"])
         self.size = data.get("size") or "small"
         self.keep_alive = bool(data.get("keep_alive"))
         self._cwd = WORKSPACE
@@ -1653,7 +1654,9 @@ class Box(Generic[T]):
         return [Snapshot.model_validate(s) for s in (data.get("snapshots") or [])]
 
     def delete_snapshot(self, snapshot_id: str) -> None:
-        self._request("DELETE", f"/v2/box/{self.id}/snapshots/{snapshot_id}")
+        self._request(
+            "DELETE", f"/v2/box/{self.id}/snapshots/{common.require_path_id(snapshot_id)}"
+        )
 
     def logs(self, *, offset: Optional[int] = None, limit: Optional[int] = None) -> List[LogEntry]:
         params = []
@@ -1710,8 +1713,11 @@ class Box(Generic[T]):
         data = self._request("GET", f"/v2/box/{self.id}/schedules")
         return [Schedule.model_validate(s) for s in data]
 
+    def _schedule_path(self, id: str) -> str:
+        return f"/v2/box/{self.id}/schedules/{common.require_path_id(id)}"
+
     def _schedule_get(self, id: str) -> Schedule:
-        data = self._request("GET", f"/v2/box/{self.id}/schedules/{id}")
+        data = self._request("GET", self._schedule_path(id))
         return Schedule.model_validate(data)
 
     def _schedule_update(self, id: str, options: Dict[str, Any]) -> Schedule:
@@ -1743,17 +1749,17 @@ class Box(Generic[T]):
             body["webhook_url"] = options["webhook_url"]
         if options.get("webhook_headers") is not None:
             body["webhook_headers"] = options["webhook_headers"]
-        data = self._request("PATCH", f"/v2/box/{self.id}/schedules/{id}", body=body)
+        data = self._request("PATCH", self._schedule_path(id), body=body)
         return Schedule.model_validate(data)
 
     def _schedule_pause(self, id: str) -> None:
-        self._request("POST", f"/v2/box/{self.id}/schedules/{id}/pause")
+        self._request("POST", f"{self._schedule_path(id)}/pause")
 
     def _schedule_resume(self, id: str) -> None:
-        self._request("POST", f"/v2/box/{self.id}/schedules/{id}/resume")
+        self._request("POST", f"{self._schedule_path(id)}/resume")
 
     def _schedule_delete(self, id: str) -> None:
-        self._request("DELETE", f"/v2/box/{self.id}/schedules/{id}")
+        self._request("DELETE", self._schedule_path(id))
 
     # ==================== Git ====================
 
@@ -1850,7 +1856,8 @@ class Box(Generic[T]):
         self._request("POST", f"/v2/box/{self.id}/config/skills", body={"skill_id": skill_id})
 
     def _skill_remove(self, skill_id: str) -> None:
-        self._request("DELETE", f"/v2/box/{self.id}/config/skills/{skill_id}")
+        path = "/".join(common.require_path_id(part) for part in skill_id.split("/"))
+        self._request("DELETE", f"/v2/box/{self.id}/config/skills/{path}")
 
     def _skill_list(self) -> List[str]:
         data = self._request("GET", f"/v2/box/{self.id}")
@@ -1944,7 +1951,7 @@ class Box(Generic[T]):
         # other timestamps.
         if data.get("expires_at") is not None:
             data["expires_at"] = int(data["expires_at"]) * 1000
-        rec_id = data.get("id") or ""
+        rec_id = common.require_path_id(data.get("id") or "")
         data["playlist_url"] = (
             f"{self._base_url}/v2/box/{self.id}/browser/recordings/{rec_id}/playlist"
         )
@@ -1979,10 +1986,13 @@ class Box(Generic[T]):
                 return recordings
 
     def _recording_get(self, recording_id: str) -> BrowserRecording:
-        resp = self._request("GET", f"/v2/box/{self.id}/browser/recordings/{recording_id}")
+        resp = self._request(
+            "GET", f"/v2/box/{self.id}/browser/recordings/{common.require_path_id(recording_id)}"
+        )
         return self._map_recording(resp)
 
     def _recording_download(self, recording_id: str, path: Optional[str]) -> str:
+        common.require_path_id(recording_id)
         url = f"{self._base_url}/v2/box/{self.id}/browser/recordings/{recording_id}/download"
         # Normalize transport failures (header timeouts, connection resets, interrupted
         # streams) to BoxError, matching _request(); BoxError from validation propagates.
@@ -2054,7 +2064,7 @@ class Box(Generic[T]):
                 timeout=_ms_to_seconds(timeout),
             )
             common.raise_for_status(response)
-            data = response.json()
+            data = common.parse_box_data(response)
 
             start = time.time()
             attempt = 0
@@ -2067,7 +2077,7 @@ class Box(Generic[T]):
                     timeout=_ms_to_seconds(timeout),
                 )
                 if poll.is_success:
-                    data = poll.json()
+                    data = common.parse_box_data(poll)
 
             if data.get("status") == "creating":
                 raise BoxError("Box creation timed out")
@@ -2092,6 +2102,7 @@ class Box(Generic[T]):
 
     @classmethod
     def get(cls, box_id: str, **options: Unpack[BoxGetOptions]) -> "Box":
+        common.require_path_id(box_id)
         api_key = common.resolve_api_key(options.get("api_key"))
         base_url = common.resolve_base_url(options.get("base_url"))
         headers = common.build_headers(api_key)
@@ -2105,7 +2116,7 @@ class Box(Generic[T]):
                 timeout=_ms_to_seconds(timeout),
             )
             common.raise_for_status(response)
-            data = response.json()
+            data = common.parse_box_data(response)
         except BaseException:
             client.close()
             raise
@@ -2159,7 +2170,7 @@ class Box(Generic[T]):
                 timeout=_ms_to_seconds(timeout),
             )
             common.raise_for_status(response)
-            data = response.json()
+            data = common.parse_box_data(response)
 
             start = time.time()
             attempt = 0
@@ -2172,7 +2183,7 @@ class Box(Generic[T]):
                     timeout=_ms_to_seconds(timeout),
                 )
                 if poll.is_success:
-                    data = poll.json()
+                    data = common.parse_box_data(poll)
 
             if data.get("status") == "creating":
                 raise BoxError("Box creation from snapshot timed out")
@@ -2350,7 +2361,7 @@ class EphemeralBox:
                 timeout=_ms_to_seconds(timeout),
             )
             common.raise_for_status(response)
-            data = response.json()
+            data = common.parse_box_data(response)
         except BaseException:
             client.close()
             raise
@@ -2386,7 +2397,7 @@ class EphemeralBox:
                 timeout=_ms_to_seconds(timeout),
             )
             common.raise_for_status(response)
-            data = response.json()
+            data = common.parse_box_data(response)
         except BaseException:
             client.close()
             raise

@@ -343,3 +343,19 @@ def test_recording_download_sync_legacy_ts(tmp_path, monkeypatch):
     with open(dest, "rb") as fh:
         assert fh.read() == b"ts-bytes"
     box.close()
+
+
+@respx.mock
+def test_schedule_id_validation():
+    box = make_sync_box(respx.mock)
+    try:
+        route = respx.delete(f"{BASE}/schedules/sched_v1.2-3").mock(
+            return_value=httpx.Response(204)
+        )
+        with pytest.raises(BoxError, match="Invalid resource ID"):
+            box.schedule.delete("..")
+        box.schedule.delete("sched_v1.2-3")
+        assert route.call_count == 1
+        assert respx.calls.call_count == 2
+    finally:
+        box.close()

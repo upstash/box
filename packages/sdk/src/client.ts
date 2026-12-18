@@ -82,7 +82,21 @@ function apiHeaders(apiKey: string, enableTelemetry?: boolean): Record<string, s
   return { "X-Box-Api-Key": apiKey, ...telemetryHeaders(enableTelemetry) };
 }
 
-/** Decode base64 to bytes in both Node and edge runtimes. */
+// IDs must stay in one URL segment. Encoding alone leaves "." and ".." intact.
+function requirePathId(id: string): string {
+  if (
+    typeof id !== "string" ||
+    !id ||
+    id.trim() !== id ||
+    id === "." ||
+    id === ".." ||
+    /[/\\?#%\x00-\x1f\x7f]/.test(id)
+  ) {
+    throw new BoxError("Invalid resource ID. Expected a single URL path segment.");
+  }
+  return id;
+}
+
 /**
  * Normalizes the ids for a bulk delete and rejects a list that names nothing.
  * The bulk endpoints delete whatever they are scoped to, so an empty or blank
@@ -96,6 +110,7 @@ function requireIds(value: string | string[], name: string): string[] {
   return ids;
 }
 
+/** Decode base64 to bytes in both Node and edge runtimes. */
 function base64ToBytes(b64: string): Uint8Array {
   if (typeof Buffer !== "undefined") return new Uint8Array(Buffer.from(b64, "base64"));
   if (typeof globalThis.atob !== "function") {
@@ -389,10 +404,9 @@ export class Run<T = string> {
    * @see node_modules/@upstash/box/docs/overall/shell.mdx
    */
   async cancel(): Promise<void> {
+    const id = requirePathId(this._id);
     this._abortController?.abort();
-    await this._box
-      ._request("POST", `/v2/box/${this._box.id}/runs/${this._id}/cancel`)
-      .catch(() => {});
+    await this._box._request("POST", `/v2/box/${this._box.id}/runs/${id}/cancel`).catch(() => {});
     this._status = "cancelled";
   }
 
@@ -511,7 +525,7 @@ export class Tab {
 
   constructor(box: Box, init: { id: string; url?: string; title?: string }) {
     this.box = box;
-    this.id = init.id;
+    this.id = requirePathId(init.id);
     this.url = init.url;
     this.title = init.title;
   }
@@ -1080,7 +1094,7 @@ export class Box<TProvider = unknown> {
       isAgentConfigured?: boolean;
     },
   ) {
-    this.id = data.id;
+    this.id = requirePathId(data.id);
     this.size = data.size ?? "small";
     this.keepAlive = Boolean(data.keep_alive);
     this._cwd = Box.WORKSPACE;
@@ -1254,7 +1268,7 @@ export class Box<TProvider = unknown> {
 
     while (data.status === "creating" && Date.now() - start < maxWait) {
       await new Promise((resolve) => setTimeout(resolve, pollDelay(attempt++)));
-      const pollResponse = await fetch(`${baseUrl}/v2/box/${data.id}`, { headers });
+      const pollResponse = await fetch(`${baseUrl}/v2/box/${requirePathId(data.id)}`, { headers });
       if (pollResponse.ok) {
         data = (await pollResponse.json()) as BoxData;
       }
@@ -1413,7 +1427,7 @@ export class Box<TProvider = unknown> {
     const timeout = options?.timeout ?? 600000;
     const debug = options?.debug ?? false;
 
-    const response = await fetch(`${baseUrl}/v2/box/${boxId}`, { headers });
+    const response = await fetch(`${baseUrl}/v2/box/${requirePathId(boxId)}`, { headers });
     if (!response.ok) {
       const msg = await parseErrorResponse(response);
       throw new BoxError(msg, response.status);
@@ -2869,7 +2883,7 @@ export class Box<TProvider = unknown> {
    * @see node_modules/@upstash/box/docs/overall/snapshots.mdx
    */
   async deleteSnapshot(snapshotId: string): Promise<void> {
-    await this._request("DELETE", `/v2/box/${this.id}/snapshots/${snapshotId}`);
+    await this._request("DELETE", `/v2/box/${this.id}/snapshots/${requirePathId(snapshotId)}`);
   }
 
   /**
@@ -2933,7 +2947,7 @@ export class Box<TProvider = unknown> {
 
     while (data.status === "creating" && Date.now() - start < maxWait) {
       await new Promise((resolve) => setTimeout(resolve, pollDelay(attempt++)));
-      const pollResponse = await fetch(`${baseUrl}/v2/box/${data.id}`, { headers });
+      const pollResponse = await fetch(`${baseUrl}/v2/box/${requirePathId(data.id)}`, { headers });
       if (pollResponse.ok) {
         data = (await pollResponse.json()) as BoxData;
       }
@@ -3024,7 +3038,7 @@ export class Box<TProvider = unknown> {
 
   private _mapRecording(raw: Record<string, unknown>): BrowserRecording {
     const markers = Array.isArray(raw.markers) ? (raw.markers as Record<string, unknown>[]) : [];
-    const id = String(raw.id ?? "");
+    const id = requirePathId(String(raw.id ?? ""));
     const num = (v: unknown): number | undefined => (v == null ? undefined : Number(v));
     const expiresAtSeconds = num(raw.expires_at);
     return {
@@ -3107,7 +3121,7 @@ export class Box<TProvider = unknown> {
   private async _recordingGet(recordingId: string): Promise<BrowserRecording> {
     const resp = await this._request<Record<string, unknown>>(
       "GET",
-      `/v2/box/${this.id}/browser/recordings/${recordingId}`,
+      `/v2/box/${this.id}/browser/recordings/${requirePathId(recordingId)}`,
     );
     return this._mapRecording(resp);
   }
@@ -3116,7 +3130,7 @@ export class Box<TProvider = unknown> {
     recordingId: string,
     options?: { path?: string },
   ): Promise<string> {
-    const url = `${this._baseUrl}/v2/box/${this.id}/browser/recordings/${recordingId}/download`;
+    const url = `${this._baseUrl}/v2/box/${this.id}/browser/recordings/${requirePathId(recordingId)}/download`;
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), this._timeout);
     let response: Response;
@@ -3270,8 +3284,12 @@ export class Box<TProvider = unknown> {
     return this._request<Schedule[]>("GET", `/v2/box/${this.id}/schedules`);
   }
 
+  private _schedulePath(id: string): string {
+    return `/v2/box/${this.id}/schedules/${requirePathId(id)}`;
+  }
+
   private async _scheduleGet(id: string): Promise<Schedule> {
-    return this._request<Schedule>("GET", `/v2/box/${this.id}/schedules/${id}`);
+    return this._request<Schedule>("GET", this._schedulePath(id));
   }
 
   private async _scheduleUpdate(
@@ -3295,19 +3313,19 @@ export class Box<TProvider = unknown> {
     if (options.timeout !== undefined) body.timeout = options.timeout;
     if (options.webhookUrl !== undefined) body.webhook_url = options.webhookUrl;
     if (options.webhookHeaders !== undefined) body.webhook_headers = options.webhookHeaders;
-    return this._request<Schedule>("PATCH", `/v2/box/${this.id}/schedules/${id}`, { body });
+    return this._request<Schedule>("PATCH", this._schedulePath(id), { body });
   }
 
   private async _schedulePause(id: string): Promise<void> {
-    await this._request("POST", `/v2/box/${this.id}/schedules/${id}/pause`);
+    await this._request("POST", `${this._schedulePath(id)}/pause`);
   }
 
   private async _scheduleResume(id: string): Promise<void> {
-    await this._request("POST", `/v2/box/${this.id}/schedules/${id}/resume`);
+    await this._request("POST", `${this._schedulePath(id)}/resume`);
   }
 
   private async _scheduleDelete(id: string): Promise<void> {
-    await this._request("DELETE", `/v2/box/${this.id}/schedules/${id}`);
+    await this._request("DELETE", this._schedulePath(id));
   }
 
   // ==================== Git (private, exposed via this.git) ====================
@@ -3425,7 +3443,8 @@ export class Box<TProvider = unknown> {
 
   private async _skillRemove(skillId: string): Promise<void> {
     // skill_id format: owner/repo/skill-name
-    await this._request("DELETE", `/v2/box/${this.id}/config/skills/${skillId}`);
+    const path = skillId.split("/").map(requirePathId).join("/");
+    await this._request("DELETE", `/v2/box/${this.id}/config/skills/${path}`);
   }
 
   private async _skillList(): Promise<string[]> {
