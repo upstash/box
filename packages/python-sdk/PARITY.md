@@ -33,6 +33,7 @@ JS `Run`/`StreamRun` → Python `Run`/`StreamRun` (+ `AsyncRun`/`AsyncStreamRun`
 | `git.clone/diff/status/commit/updateConfig/push/createPR/createIssue/exec/checkout` | `git.clone/diff/status/commit/update_config/push/create_pr/create_issue/exec/checkout` |
 | `git.exec` → `GitExecResult` (`output`, `exit_code`) | `git.exec` → `GitExecResult` (`output`, `exit_code`) |
 | `schedule.exec/agent/list/get/update/pause/resume/delete` | same (snake) |
+| Resource ID validation in request paths | Same single-segment checks, including each part of a skill ID |
 | `skills.add/remove/list` | `skills.add/remove/list` |
 | `labels.add/remove/list` | `labels.add/remove/list` |
 | `cd`, `cwd` | `cd`, `cwd` |
