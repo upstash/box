@@ -3512,7 +3512,7 @@ export class Box<TProvider = unknown> {
    * @see node_modules/@upstash/box/docs/overall/preview.mdx
    */
   async deletePublicURL(port: number): Promise<void> {
-    await this._request("DELETE", `/v2/box/${this.id}/preview/${port}`);
+    await this._request("DELETE", `/v2/box/${this.id}/preview/${requirePathId(String(port))}`);
   }
 
   /**

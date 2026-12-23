@@ -1917,7 +1917,9 @@ class AsyncBox(Generic[T]):
         return {"public_urls": [PublicURLListItem.model_validate(p) for p in previews]}
 
     async def delete_public_url(self, port: int) -> None:
-        await self._request("DELETE", f"/v2/box/{self.id}/preview/{port}")
+        await self._request(
+            "DELETE", f"/v2/box/{self.id}/preview/{common.require_path_id(str(port))}"
+        )
 
     # ==================== Browser ====================
 

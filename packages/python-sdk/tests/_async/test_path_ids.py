@@ -61,6 +61,8 @@ async def test_other_path_ids_rejected_before_request():
             await AsyncRun(box, "command", "a/b").cancel()
         with pytest.raises(BoxError, match="Invalid resource ID"):
             await box.skills.remove("owner/../skill")
+        with pytest.raises(BoxError, match="Invalid resource ID"):
+            await box.delete_public_url("..")  # type: ignore[arg-type]
         assert respx.calls.call_count == 1
     finally:
         await box.aclose()

@@ -55,6 +55,7 @@ describe("resource IDs in request paths", () => {
     expect(() => box.browser.getTab(id)).toThrow(BoxError);
     await expect(new Run(box, "command", id).cancel()).rejects.toThrow(BoxError);
     await expect(box.skills.remove("owner/../skill")).rejects.toThrow(BoxError);
+    await expect(box.deletePublicURL(".." as unknown as number)).rejects.toThrow(BoxError);
     expect(fetchMock).not.toHaveBeenCalled();
   });
 });

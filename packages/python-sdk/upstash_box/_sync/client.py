@@ -1896,7 +1896,7 @@ class Box(Generic[T]):
         return {"public_urls": [PublicURLListItem.model_validate(p) for p in previews]}
 
     def delete_public_url(self, port: int) -> None:
-        self._request("DELETE", f"/v2/box/{self.id}/preview/{port}")
+        self._request("DELETE", f"/v2/box/{self.id}/preview/{common.require_path_id(str(port))}")
 
     # ==================== Browser ====================
 

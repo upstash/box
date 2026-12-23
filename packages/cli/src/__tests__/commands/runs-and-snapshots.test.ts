@@ -118,6 +118,14 @@ describe("runs, logs, cancel and snapshots", () => {
       expect(request).toHaveBeenCalledWith("POST", "/v2/box/b1/runs/run-9/cancel");
       expect(written()).toContain("run-9");
     });
+
+    it.each(["", "..", "../../b2/pause?x=", "a/b", "a#b", "%2e%2e"])(
+      "rejects the run id %j before any request",
+      async (id) => {
+        await expect(cancelCommand(id, { ...flags })).rejects.toThrow("Invalid run id");
+        expect(getBox).not.toHaveBeenCalled();
+      },
+    );
   });
 
   describe("snapshots", () => {
