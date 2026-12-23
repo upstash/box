@@ -6,6 +6,7 @@ No ``await`` here — this module is imported verbatim by both clients.
 from __future__ import annotations
 
 import os
+import re
 import sys
 from typing import Any, Dict, List, Mapping, Optional, Tuple, cast
 
@@ -61,6 +62,26 @@ def resolve_api_key(api_key: Optional[str]) -> str:
     if not key:
         raise BoxError("api_key is required. Pass it in config or set UPSTASH_BOX_API_KEY env var.")
     return key
+
+
+def require_path_id(value: str) -> str:
+    """Require a single URL path segment. Quoting alone preserves dot segments."""
+    if (
+        not isinstance(value, str)
+        or not value
+        or value.strip() != value
+        or value in (".", "..")
+        or re.search(r"[/\\?#%\x00-\x1f\x7f]", value)
+    ):
+        raise BoxError("Invalid resource ID. Expected a single URL path segment.")
+    return value
+
+
+def parse_box_data(response: httpx.Response) -> Dict[str, Any]:
+    """Validate the ID before polling or handing the open client to a box."""
+    data: Dict[str, Any] = response.json()
+    require_path_id(data["id"])
+    return data
 
 
 def require_ids(value: Any, name: str) -> List[str]:

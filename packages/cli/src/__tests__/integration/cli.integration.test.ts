@@ -189,12 +189,12 @@ describe.skipIf(!runnable)("box CLI against a real box", () => {
       ).toContain("feature/it");
     });
 
-    it("refuses to call restoring a file a branch switch", () => {
-      // `git checkout README` succeeds and leaves HEAD alone; reporting that
-      // as a switch sends a script on to work on the wrong branch.
+    it("switches to a branch named like a tracked file", () => {
       const result = run("git", "checkout", "-C", "Hello-World", "README");
-      expect(result.status).toBe(125);
-      expect(result.stderr).toContain("README");
+      expect(result.status).toBe(0);
+      expect(
+        run("git", "exec", "-C", "Hello-World", "--", "rev-parse", "--abbrev-ref", "HEAD").stdout,
+      ).toContain("README");
     });
   });
 });

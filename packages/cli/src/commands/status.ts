@@ -130,6 +130,8 @@ export async function statusLogsCommand(
  * @param flags - resolved global flags.
  */
 export async function cancelCommand(runId: string, flags: GlobalFlags): Promise<void> {
+  if (!/^[\w-]+$/.test(runId)) throw new CliError(`Invalid run id: ${JSON.stringify(runId)}`);
+
   const resolved = resolveBoxId({ flag: flags.box });
   announceBox(resolved);
 
