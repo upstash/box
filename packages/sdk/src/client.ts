@@ -182,6 +182,20 @@ function safeExecOutputLength(buffer: string): number {
   return buffer.length;
 }
 
+/** Throw the error carried by the payload that follows an `event: error` marker. */
+function throwExecStreamError(afterEvent: string): never {
+  const dataMatch = afterEvent.match(/^data:\s*(.+)/m);
+  let message: string | undefined;
+  if (dataMatch) {
+    try {
+      message = JSON.parse(dataMatch[1]!).error;
+    } catch {
+      // Not JSON, e.g. cut off by a dropped connection.
+    }
+  }
+  throw new BoxError(message ?? "Stream error");
+}
+
 /**
  * Minimal structural type for a `ws` WebSocket, so the public API and its
  * generated `.d.ts` do not depend on `@types/ws`.
@@ -2410,18 +2424,16 @@ export class Box<TProvider = unknown> {
         // Check for SSE error event
         const errorIndex = buffer.indexOf("event: error\n");
         if (errorIndex !== -1) {
-          const afterEvent = buffer.slice(errorIndex + "event: error\n".length);
-          const dataMatch = afterEvent.match(/^data:\s*(.+)/m);
-          if (dataMatch) {
-            try {
-              const parsed = JSON.parse(dataMatch[1]!);
-              throw new BoxError(parsed.error ?? "Stream error");
-            } catch (e) {
-              if (e instanceof BoxError) throw e;
-              throw new BoxError("Stream error");
-            }
+          // As for the exit event below: yield the raw output before the marker,
+          // then wait for the complete payload line. Throwing as soon as the
+          // marker arrives would replace the server's message with a generic one.
+          if (errorIndex > 0) {
+            yield { type: "output", data: buffer.slice(0, errorIndex) };
+            buffer = buffer.slice(errorIndex);
           }
-          throw new BoxError("Stream error");
+          const afterEvent = buffer.slice("event: error\n".length);
+          if (!/^data:\s*.+\n/m.test(afterEvent)) continue;
+          throwExecStreamError(afterEvent);
         }
 
         const exitIndex = buffer.indexOf("event: exit\n");
@@ -2477,18 +2489,7 @@ export class Box<TProvider = unknown> {
     // Check for error event
     const errorIndex = buffer.indexOf("event: error\n");
     if (errorIndex !== -1) {
-      const afterEvent = buffer.slice(errorIndex + "event: error\n".length);
-      const dataMatch = afterEvent.match(/^data:\s*(.+)/m);
-      if (dataMatch) {
-        try {
-          const parsed = JSON.parse(dataMatch[1]!);
-          throw new BoxError(parsed.error ?? "Stream error");
-        } catch (e) {
-          if (e instanceof BoxError) throw e;
-          throw new BoxError("Stream error");
-        }
-      }
-      throw new BoxError("Stream error");
+      throwExecStreamError(buffer.slice(errorIndex + "event: error\n".length));
     }
 
     // Check for exit event
