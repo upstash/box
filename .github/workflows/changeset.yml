@@ -47,10 +47,38 @@ jobs:
   publish:
     needs: release
     if: needs.release.outputs.published == 'true'
+    runs-on: ubuntu-latest
     permissions:
       id-token: write
       contents: read
-    uses: ./.github/workflows/npm-publish.yml
-    with:
-      prerelease: false
-      packages: ${{ needs.release.outputs.packages }}
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJson(needs.release.outputs.packages) }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          standalone: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Generate version files
+        run: |
+          node packages/sdk/scripts/gen-version.mjs
+          node packages/cli/scripts/gen-version.mjs
+
+      - run: pnpm build
+
+      - name: Publish
+        run: pnpm --filter "$PACKAGE" publish --no-git-checks --access public
+        env:
+          PACKAGE: ${{ matrix.package.name }}
+          PNPM_CONFIG_PROVENANCE: "true"

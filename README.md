@@ -109,7 +109,7 @@ This repo uses [Changesets](https://github.com/changesets/changesets) for versio
    pnpm changeset
    ```
 2. Merge your PR to `main`. The **Changeset** workflow creates a "Version Packages" PR that bumps versions and updates changelogs.
-3. Merge the version PR. The workflow tags the release, creates a GitHub Release, and triggers **npm Publish** which publishes to npm.
+3. Merge the version PR. The workflow tags the release, creates a GitHub Release, and publishes to npm.
 
 #### Canary release
 
@@ -133,11 +133,8 @@ JS SDK version lockstep — see [`packages/python-sdk/RELEASE.md`](./packages/py
 | `ci.yml` | PR + push to main | Build and test (Node 18/20/22) |
 | `changeset.yml` | Push to main | Version PR, or tag + GitHub Release + npm publish |
 | `canary.yml` | Manual dispatch | Snapshot version + GitHub prerelease + npm publish |
-| `npm-publish.yml` | Called by `changeset.yml` and `canary.yml` | Publish to npm with OIDC provenance |
 | `python-sdk-ci.yml` | PR + push to main (`packages/python-sdk/**`) | Lint, type-check, and test the Python SDK (3.9–3.14) |
 | `python-sdk-publish.yml` | Tag `python-sdk-v*` or manual dispatch | Publish `upstash-box` to PyPI via Trusted Publishing |
-
-`changeset.yml` and `canary.yml` are the npm trusted publishers — configure both on npmjs.com for each package. No npm tokens or PATs required.
 
 ## Requirements
 

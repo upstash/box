@@ -17,7 +17,7 @@ jobs:
     if: github.repository == 'upstash/box'
     runs-on: ubuntu-latest
     outputs:
-      packages: ${{ steps.packages.outputs.packages }}
+      version: ${{ steps.version.outputs.version }}
     permissions:
       contents: write
 
@@ -43,16 +43,11 @@ jobs:
       - name: Read snapshot version
         id: version
         run: |
-          if [ "${{ inputs.package }}" = "@upstash/box" ]; then
-            PKG_DIR="packages/sdk"
-          elif [ "${{ inputs.package }}" = "@upstash/box-pi" ]; then
-            PKG_DIR="packages/box-pi"
-          else
-            PKG_DIR="packages/cli"
-          fi
-          VERSION=$(node -p "require('./${PKG_DIR}/package.json').version")
+          VERSION=$(pnpm --silent --filter "$PACKAGE" exec node -p "require('./package.json').version")
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Snapshot version: $VERSION"
+        env:
+          PACKAGE: ${{ inputs.package }}
 
       - name: Generate version files
         run: |
@@ -63,7 +58,7 @@ jobs:
 
       - name: Create GitHub prerelease
         run: |
-          TAG="${{ inputs.package }}@${{ steps.version.outputs.version }}"
+          TAG="$PACKAGE@$VERSION"
           gh release create "$TAG" \
             --prerelease \
             --target "${{ github.sha }}" \
@@ -71,22 +66,44 @@ jobs:
             --generate-notes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Set packages to publish
-        id: packages
-        run: |
-          PACKAGES=$(jq -nc --arg name "$PACKAGE" --arg version "$VERSION" '[{name: $name, version: $version}]')
-          echo "packages=$PACKAGES" >> "$GITHUB_OUTPUT"
-        env:
           PACKAGE: ${{ inputs.package }}
           VERSION: ${{ steps.version.outputs.version }}
 
   publish:
     needs: canary
+    runs-on: ubuntu-latest
     permissions:
       id-token: write
       contents: read
-    uses: ./.github/workflows/npm-publish.yml
-    with:
-      prerelease: true
-      packages: ${{ needs.canary.outputs.packages }}
+    env:
+      PACKAGE: ${{ inputs.package }}
+      VERSION: ${{ needs.canary.outputs.version }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          standalone: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Set package version
+        run: pnpm --filter "$PACKAGE" exec npm version "$VERSION" --no-git-tag-version --allow-same-version
+
+      - name: Generate version files
+        run: |
+          node packages/sdk/scripts/gen-version.mjs
+          node packages/cli/scripts/gen-version.mjs
+
+      - run: pnpm build
+
+      - name: Publish
+        run: pnpm --filter "$PACKAGE" publish --tag canary --no-git-checks --access public
+        env:
+          PNPM_CONFIG_PROVENANCE: "true"
