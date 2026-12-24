@@ -131,13 +131,13 @@ JS SDK version lockstep — see [`packages/python-sdk/RELEASE.md`](./packages/py
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
 | `ci.yml` | PR + push to main | Build and test (Node 18/20/22) |
-| `changeset.yml` | Push to main | Version PR or tag + GitHub Release |
-| `canary.yml` | Manual dispatch | Snapshot version + GitHub prerelease |
-| `npm-publish.yml` | `workflow_run` (after changeset/canary) | Publish to npm with OIDC provenance |
+| `changeset.yml` | Push to main | Version PR, or tag + GitHub Release + npm publish |
+| `canary.yml` | Manual dispatch | Snapshot version + GitHub prerelease + npm publish |
+| `npm-publish.yml` | Called by `changeset.yml` and `canary.yml` | Publish to npm with OIDC provenance |
 | `python-sdk-ci.yml` | PR + push to main (`packages/python-sdk/**`) | Lint, type-check, and test the Python SDK (3.9–3.14) |
 | `python-sdk-publish.yml` | Tag `python-sdk-v*` or manual dispatch | Publish `upstash-box` to PyPI via Trusted Publishing |
 
-`npm-publish.yml` is the sole npm trusted publisher — configure it on npmjs.com for both packages. No npm tokens or PATs required.
+`changeset.yml` and `canary.yml` are the npm trusted publishers — configure both on npmjs.com for each package. No npm tokens or PATs required.
 
 ## Requirements
 
