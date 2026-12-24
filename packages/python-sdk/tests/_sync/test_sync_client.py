@@ -201,6 +201,18 @@ def test_exec_stream_marker_split():
     box.close()
 
 
+@respx.mock
+def test_exec_stream_exit_payload_in_a_later_chunk():
+    box = make_sync_box(respx.mock)
+    chunks = [b"out\n", b"event: exit\n", b'data: {"exit_code": 3}\n\n']
+    respx.post(f"{BASE}/exec-stream").mock(return_value=raw_stream_response(chunks))
+    stream = box.exec.stream("x")
+    collected = list(stream)
+    assert [c.exit_code for c in collected if c.type == "exit"] == [3]
+    assert stream.status == "failed"
+    box.close()
+
+
 # ---------- multipart upload ----------
 
 
