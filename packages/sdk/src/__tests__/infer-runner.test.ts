@@ -21,7 +21,12 @@ describe("inferDefaultProvider", () => {
     expect(inferDefaultProvider("neon/gpt-6-astra")).toBe(Agent.Codex);
   });
 
-  it("defaults every non-GPT neon model to OpenCode", () => {
+  it("returns ClaudeCode for Neon's Sonnet 5.6, which OpenCode cannot read", () => {
+    expect(inferDefaultProvider("neon/claude-sonnet-5-6")).toBe(Agent.ClaudeCode);
+    expect(inferDefaultProvider("neon/claude-opus-5-6")).toBe(Agent.OpenCode);
+  });
+
+  it("defaults other non-GPT neon models to OpenCode", () => {
     // Chat-completions-only on Neon.
     expect(inferDefaultProvider("neon/gpt-oss-120b")).toBe(Agent.OpenCode);
     expect(inferDefaultProvider("neon/gemini-3-6-flash")).toBe(Agent.OpenCode);
