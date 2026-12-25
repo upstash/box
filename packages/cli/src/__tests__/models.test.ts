@@ -66,6 +66,51 @@ describe("MODEL_OPTIONS_BY_AGENT", () => {
   });
 
   it.each([
+    [Agent.ClaudeCode, "Anthropic", ClaudeCode.Opus_5_6, "Claude Opus 5.6"],
+    [Agent.ClaudeCode, "OpenRouter", OpenRouterModel.Claude_Opus_5_6, "Claude Opus 5.6 (OR)"],
+    [Agent.Codex, "OpenRouter", OpenRouterModel.Claude_Opus_5_6, "Claude Opus 5.6 (OR)"],
+    [Agent.OpenCode, "OpenRouter", OpenRouterModel.Claude_Opus_5_6, "Claude Opus 5.6 (OR)"],
+    [
+      Agent.ClaudeCode,
+      "Vercel AI Gateway",
+      VercelModel.Claude_Opus_5_6,
+      "Claude Opus 5.6 (Vercel)",
+    ],
+    [Agent.Codex, "Vercel AI Gateway", VercelModel.Claude_Opus_5_6, "Claude Opus 5.6 (Vercel)"],
+    [Agent.OpenCode, "Vercel AI Gateway", VercelModel.Claude_Opus_5_6, "Claude Opus 5.6 (Vercel)"],
+    [Agent.ClaudeCode, "Neon AI Gateway", NeonModel.Claude_Opus_5_6, "Claude Opus 5.6 (Neon)"],
+    [Agent.OpenCode, "Neon AI Gateway", NeonModel.Claude_Opus_5_6, "Claude Opus 5.6 (Neon)"],
+    [Agent.OpenCode, "OpenCode — Paid", OpenCodeModel.Zen_Claude_Opus_5_6, "Claude Opus 5.6"],
+    [Agent.OpenCode, "Anthropic", OpenCodeModel.Claude_Opus_5_6, "Claude Opus 5.6"],
+    [Agent.Cursor, "Cursor", CursorModel.Claude_Opus_5_6, "Claude Opus 5.6"],
+    [Agent.ClaudeCode, "Anthropic", ClaudeCode.Sonnet_5_6, "Claude Sonnet 5.6"],
+    [Agent.ClaudeCode, "OpenRouter", OpenRouterModel.Claude_Sonnet_5_6, "Claude Sonnet 5.6 (OR)"],
+    [Agent.Codex, "OpenRouter", OpenRouterModel.Claude_Sonnet_5_6, "Claude Sonnet 5.6 (OR)"],
+    [Agent.OpenCode, "OpenRouter", OpenRouterModel.Claude_Sonnet_5_6, "Claude Sonnet 5.6 (OR)"],
+    [
+      Agent.ClaudeCode,
+      "Vercel AI Gateway",
+      VercelModel.Claude_Sonnet_5_6,
+      "Claude Sonnet 5.6 (Vercel)",
+    ],
+    [
+      Agent.OpenCode,
+      "Vercel AI Gateway",
+      VercelModel.Claude_Sonnet_5_6,
+      "Claude Sonnet 5.6 (Vercel)",
+    ],
+    [Agent.ClaudeCode, "Neon AI Gateway", NeonModel.Claude_Sonnet_5_6, "Claude Sonnet 5.6 (Neon)"],
+    [Agent.OpenCode, "Neon AI Gateway", NeonModel.Claude_Sonnet_5_6, "Claude Sonnet 5.6 (Neon)"],
+    [Agent.OpenCode, "OpenCode — Paid", OpenCodeModel.Zen_Claude_Sonnet_5_6, "Claude Sonnet 5.6"],
+    [Agent.OpenCode, "Anthropic", OpenCodeModel.Claude_Sonnet_5_6, "Claude Sonnet 5.6"],
+    [Agent.Cursor, "Cursor", CursorModel.Claude_Sonnet_5_6, "Claude Sonnet 5.6"],
+  ])("includes the Claude 5.6 model for %s via %s (%s)", (agent, groupLabel, value, label) => {
+    const group = MODEL_OPTIONS_BY_AGENT[agent].find(({ label }) => label === groupLabel);
+
+    expect(group?.options).toContainEqual({ value, label });
+  });
+
+  it.each([
     [Agent.ClaudeCode, "Anthropic", ClaudeCode.Fable_5_2, "Claude Fable 5.2"],
     [Agent.ClaudeCode, "OpenRouter", OpenRouterModel.Claude_Fable_5_2, "Claude Fable 5.2 (OR)"],
     [
