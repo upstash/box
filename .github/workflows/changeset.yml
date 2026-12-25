@@ -10,7 +10,11 @@ concurrency:
 
 jobs:
   release:
+    if: github.repository == 'upstash/box'
     runs-on: ubuntu-latest
+    outputs:
+      published: ${{ steps.changesets.outputs.published }}
+      packages: ${{ steps.changesets.outputs.publishedPackages }}
     permissions:
       contents: write
       pull-requests: write
@@ -40,16 +44,41 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Create release metadata
-        if: steps.changesets.outputs.published == 'true'
-        run: |
-          echo "$PUBLISHED" | jq '{packages: ., prerelease: false}' > release-meta.json
-        env:
-          PUBLISHED: ${{ steps.changesets.outputs.publishedPackages }}
+  publish:
+    needs: release
+    if: needs.release.outputs.published == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        package: ${{ fromJson(needs.release.outputs.packages) }}
 
-      - name: Upload release metadata
-        if: steps.changesets.outputs.published == 'true'
-        uses: actions/upload-artifact@v4
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
         with:
-          name: release-meta
-          path: release-meta.json
+          standalone: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Generate version files
+        run: |
+          node packages/sdk/scripts/gen-version.mjs
+          node packages/cli/scripts/gen-version.mjs
+
+      - run: pnpm build
+
+      - name: Publish
+        run: pnpm --filter "$PACKAGE" publish --no-git-checks --access public
+        env:
+          PACKAGE: ${{ matrix.package.name }}
+          PNPM_CONFIG_PROVENANCE: "true"
