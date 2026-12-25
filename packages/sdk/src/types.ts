@@ -183,7 +183,8 @@ export enum VercelModel {
  * reasoning for them on chat completions, which OpenCode needs.
  * Both: `GPT_5_Mini`, `GPT_5_Nano` and `Grok_4_6`.
  * Claude models: Claude Code and OpenCode, never Codex (Neon's Responses API does not
- * serve them). OpenCode-only: `GPT_OSS_120B`, `GPT_OSS_20B` and every other non-OpenAI,
+ * serve them). `Claude_Sonnet_5_6` runs on Claude Code only: OpenCode cannot read the way
+ * Neon streams it. OpenCode-only: `GPT_OSS_120B`, `GPT_OSS_20B` and every other non-OpenAI,
  * non-Claude model except Grok (Neon serves them through chat completions only).
  * Neon credentials are a token plus a per-branch base URL and must be stored via the
  * console or agent-credentials API; use `BoxApiKey.StoredKey`.

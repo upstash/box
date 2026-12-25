@@ -185,7 +185,9 @@ class NeonModel(str, Enum):
     ``GPT_5_4*``) run on Codex only, because Neon refuses tool calls with
     reasoning for them on chat completions; ``GPT_5_MINI``, ``GPT_5_NANO``
     and ``GROK_4_6`` run on both; the ``CLAUDE_*`` models run on Claude Code
-    and OpenCode, never Codex; ``GPT_OSS_*`` and every other non-OpenAI,
+    and OpenCode, never Codex, except ``CLAUDE_SONNET_5_6``, which runs on
+    Claude Code only because OpenCode cannot read the way Neon streams it;
+    ``GPT_OSS_*`` and every other non-OpenAI,
     non-Claude model except Grok are served through chat completions only
     (OpenCode).
     Neon credentials are a token plus a per-branch base URL and must be stored
