@@ -55,6 +55,23 @@ def test_claude_opus_5_5_model_identifier():
     }
 
 
+def test_claude_opus_5_6_and_sonnet_5_6_model_identifiers():
+    assert ClaudeCode.OPUS_5_6.value == "anthropic/claude-opus-5-6"
+    assert ClaudeCode.SONNET_5_6.value == "anthropic/claude-sonnet-5-6"
+    assert OpenRouterModel.CLAUDE_OPUS_5_6.value == "openrouter/anthropic/claude-opus-5.6"
+    assert OpenRouterModel.CLAUDE_SONNET_5_6.value == "openrouter/anthropic/claude-sonnet-5.6"
+    assert VercelModel.CLAUDE_OPUS_5_6.value == "vercel/anthropic/claude-opus-5.6"
+    assert VercelModel.CLAUDE_SONNET_5_6.value == "vercel/anthropic/claude-sonnet-5.6"
+    assert NeonModel.CLAUDE_OPUS_5_6.value == "neon/claude-opus-5-6"
+    assert NeonModel.CLAUDE_SONNET_5_6.value == "neon/claude-sonnet-5-6"
+    assert OpenCodeModel.CLAUDE_OPUS_5_6.value == "anthropic/claude-opus-5-6"
+    assert OpenCodeModel.CLAUDE_SONNET_5_6.value == "anthropic/claude-sonnet-5-6"
+    assert OpenCodeModel.ZEN_CLAUDE_OPUS_5_6.value == "opencode/claude-opus-5-6"
+    assert OpenCodeModel.ZEN_CLAUDE_SONNET_5_6.value == "opencode/claude-sonnet-5-6"
+    assert CursorModel.CLAUDE_OPUS_5_6.value == "cursor/claude-opus-5-6"
+    assert CursorModel.CLAUDE_SONNET_5_6.value == "cursor/claude-sonnet-5-6"
+
+
 def test_claude_fable_5_2_model_identifiers():
     assert ClaudeCode.FABLE_5_2.value == "anthropic/claude-fable-5-2"
     assert OpenRouterModel.CLAUDE_FABLE_5_2.value == "openrouter/anthropic/claude-fable-5.2"

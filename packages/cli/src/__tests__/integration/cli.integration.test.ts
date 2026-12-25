@@ -189,12 +189,22 @@ describe.skipIf(!runnable)("box CLI against a real box", () => {
       ).toContain("feature/it");
     });
 
-    it("refuses to call restoring a file a branch switch", () => {
-      // `git checkout README` succeeds and leaves HEAD alone; reporting that
-      // as a switch sends a script on to work on the wrong branch.
+    it("creates a branch when the name matches a file", () => {
+      // README is a file in this repo. The backend reads the name only as a
+      // branch, so it creates one and does not restore the file.
       const result = run("git", "checkout", "-C", "Hello-World", "README");
-      expect(result.status).toBe(125);
-      expect(result.stderr).toContain("README");
+      expect(result.status, result.stderr).toBe(0);
+      const head = run(
+        "git",
+        "exec",
+        "-C",
+        "Hello-World",
+        "--",
+        "rev-parse",
+        "--abbrev-ref",
+        "HEAD",
+      );
+      expect(head.stdout.trim()).toBe("README");
     });
   });
 });

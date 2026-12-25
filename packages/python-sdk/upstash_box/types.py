@@ -61,9 +61,11 @@ class ClaudeCode(str, Enum):
     OPUS_4_6 = "anthropic/claude-opus-4-6"
     OPUS_4_7 = "anthropic/claude-opus-4-7"
     OPUS_4_8 = "anthropic/claude-opus-4-8"
+    OPUS_5_6 = "anthropic/claude-opus-5-6"
     OPUS_5_5 = "anthropic/claude-opus-5-5"
     OPUS_5 = "anthropic/claude-opus-5"
     SONNET_4_6 = "anthropic/claude-sonnet-4-6"
+    SONNET_5_6 = "anthropic/claude-sonnet-5-6"
     SONNET_5_5 = "anthropic/claude-sonnet-5-5"
     SONNET_5 = "anthropic/claude-sonnet-5"
     HAIKU_5_5 = "anthropic/claude-haiku-5-5"
@@ -101,8 +103,10 @@ class OpenRouterModel(str, Enum):
     CLAUDE_FABLE_5_2 = "openrouter/anthropic/claude-fable-5.2"
     CLAUDE_FABLE_5_1 = "openrouter/anthropic/claude-fable-5.1"
     CLAUDE_FABLE_5 = "openrouter/anthropic/claude-fable-5"
+    CLAUDE_OPUS_5_6 = "openrouter/anthropic/claude-opus-5.6"
     CLAUDE_OPUS_5_5 = "openrouter/anthropic/claude-opus-5.5"
     CLAUDE_OPUS_5 = "openrouter/anthropic/claude-opus-5"
+    CLAUDE_SONNET_5_6 = "openrouter/anthropic/claude-sonnet-5.6"
     CLAUDE_SONNET_5_5 = "openrouter/anthropic/claude-sonnet-5.5"
     CLAUDE_SONNET_5 = "openrouter/anthropic/claude-sonnet-5"
     CLAUDE_OPUS_4_5 = "openrouter/anthropic/claude-opus-4-5"
@@ -131,8 +135,10 @@ class VercelModel(str, Enum):
     CLAUDE_FABLE_5_2 = "vercel/anthropic/claude-fable-5.2"
     CLAUDE_FABLE_5_1 = "vercel/anthropic/claude-fable-5.1"
     CLAUDE_FABLE_5 = "vercel/anthropic/claude-fable-5"
+    CLAUDE_OPUS_5_6 = "vercel/anthropic/claude-opus-5.6"
     CLAUDE_OPUS_5_5 = "vercel/anthropic/claude-opus-5.5"
     CLAUDE_OPUS_5 = "vercel/anthropic/claude-opus-5"
+    CLAUDE_SONNET_5_6 = "vercel/anthropic/claude-sonnet-5.6"
     CLAUDE_SONNET_5_5 = "vercel/anthropic/claude-sonnet-5.5"
     CLAUDE_SONNET_5 = "vercel/anthropic/claude-sonnet-5"
     CLAUDE_OPUS_4_7 = "vercel/anthropic/claude-opus-4.7"
@@ -179,7 +185,9 @@ class NeonModel(str, Enum):
     ``GPT_5_4*``) run on Codex only, because Neon refuses tool calls with
     reasoning for them on chat completions; ``GPT_5_MINI``, ``GPT_5_NANO``
     and ``GROK_4_6`` run on both; the ``CLAUDE_*`` models run on Claude Code
-    and OpenCode, never Codex; ``GPT_OSS_*`` and every other non-OpenAI,
+    and OpenCode, never Codex, except ``CLAUDE_SONNET_5_6``, which runs on
+    Claude Code only because OpenCode cannot read the way Neon streams it;
+    ``GPT_OSS_*`` and every other non-OpenAI,
     non-Claude model except Grok are served through chat completions only
     (OpenCode).
     Neon credentials are a token plus a per-branch base URL and must be stored
@@ -209,6 +217,8 @@ class NeonModel(str, Enum):
     GLM_5_2 = "neon/glm-5-2"
     QWEN3_5_122B = "neon/qwen35-122b-a10b"
     LLAMA_4_MAVERICK = "neon/llama-4-maverick"
+    CLAUDE_OPUS_5_6 = "neon/claude-opus-5-6"
+    CLAUDE_SONNET_5_6 = "neon/claude-sonnet-5-6"
     CLAUDE_OPUS_5_5 = "neon/claude-opus-5-5"
     CLAUDE_FABLE_5_1 = "neon/claude-fable-5-1"
     CLAUDE_OPUS_5 = "neon/claude-opus-5"
@@ -231,6 +241,7 @@ class OpenCodeModel(str, Enum):
     CLAUDE_FABLE_5_2 = "opencode/claude-fable-5-2"
     CLAUDE_FABLE_5_1 = "opencode/claude-fable-5-1"
     CLAUDE_FABLE_5 = "opencode/claude-fable-5"
+    CLAUDE_OPUS_5_6 = "anthropic/claude-opus-5-6"
     CLAUDE_OPUS_5_5 = "opencode/claude-opus-5-5"
     CLAUDE_OPUS_5 = "opencode/claude-opus-5"
     CLAUDE_OPUS_4_5 = "opencode/claude-opus-4-5"
@@ -240,6 +251,7 @@ class OpenCodeModel(str, Enum):
     CLAUDE_SONNET_4 = "opencode/claude-sonnet-4"
     CLAUDE_SONNET_4_5 = "opencode/claude-sonnet-4-5"
     CLAUDE_SONNET_4_6 = "opencode/claude-sonnet-4-6"
+    CLAUDE_SONNET_5_6 = "anthropic/claude-sonnet-5-6"
     CLAUDE_SONNET_5_5 = "opencode/claude-sonnet-5-5"
     CLAUDE_SONNET_5 = "opencode/claude-sonnet-5"
     CLAUDE_HAIKU_5_5 = "opencode/claude-haiku-5-5"
@@ -274,11 +286,13 @@ class OpenCodeModel(str, Enum):
     ZEN_CLAUDE_FABLE_5_2 = "opencode/claude-fable-5-2"
     ZEN_CLAUDE_FABLE_5_1 = "opencode/claude-fable-5-1"
     ZEN_CLAUDE_FABLE_5 = "opencode/claude-fable-5"
+    ZEN_CLAUDE_OPUS_5_6 = "opencode/claude-opus-5-6"
     ZEN_CLAUDE_OPUS_5_5 = "opencode/claude-opus-5-5"
     ZEN_CLAUDE_OPUS_5 = "opencode/claude-opus-5"
     ZEN_CLAUDE_SONNET_4_6 = "opencode/claude-sonnet-4-6"
     ZEN_CLAUDE_SONNET_4_5 = "opencode/claude-sonnet-4-5"
     ZEN_CLAUDE_SONNET_4 = "opencode/claude-sonnet-4"
+    ZEN_CLAUDE_SONNET_5_6 = "opencode/claude-sonnet-5-6"
     ZEN_CLAUDE_SONNET_5_5 = "opencode/claude-sonnet-5-5"
     ZEN_CLAUDE_SONNET_5 = "opencode/claude-sonnet-5"
     ZEN_CLAUDE_HAIKU_5_5 = "opencode/claude-haiku-5-5"
@@ -314,6 +328,7 @@ class CursorModel(str, Enum):
     GPT_5_1_CODEX_MINI = "cursor/gpt-5.1-codex-mini"
     GPT_5_MINI = "cursor/gpt-5-mini"
     CLAUDE_FABLE_5 = "cursor/claude-fable-5"
+    CLAUDE_OPUS_5_6 = "cursor/claude-opus-5-6"
     CLAUDE_OPUS_5_5 = "cursor/claude-opus-5-5"
     CLAUDE_OPUS_5 = "cursor/claude-opus-5"
     CLAUDE_OPUS_4_8 = "cursor/claude-opus-4-8"
@@ -323,6 +338,7 @@ class CursorModel(str, Enum):
     CLAUDE_SONNET_4_6 = "cursor/claude-sonnet-4-6"
     CLAUDE_SONNET_4_5 = "cursor/claude-sonnet-4-5"
     CLAUDE_SONNET_4 = "cursor/claude-sonnet-4"
+    CLAUDE_SONNET_5_6 = "cursor/claude-sonnet-5-6"
     CLAUDE_SONNET_5_5 = "cursor/claude-sonnet-5-5"
     CLAUDE_SONNET_5 = "cursor/claude-sonnet-5"
     CLAUDE_HAIKU_5_5 = "cursor/claude-haiku-5-5"
