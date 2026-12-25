@@ -464,4 +464,46 @@ describe("exec stream split across network reads", () => {
       { type: "exit", exitCode: 42, cpuNs: 0 },
     ]);
   });
+
+  it("still reports the error message when the marker and payload arrive apart", async () => {
+    const { box, fetchMock } = await createTestBox();
+    fetchMock.mockResolvedValueOnce(
+      mockChunkedResponse(["event: error\n", 'data: {"error":"out of memory"}\n\n']),
+    );
+
+    await expect(collect(box)).rejects.toThrow("out of memory");
+  });
+
+  it("still reports the error message when the payload itself is split", async () => {
+    const { box, fetchMock } = await createTestBox();
+    fetchMock.mockResolvedValueOnce(
+      mockChunkedResponse(["event: error\n", 'data: {"error":"out of', ' memory"}\n\n']),
+    );
+
+    await expect(collect(box)).rejects.toThrow("out of memory");
+  });
+
+  it("yields the output that arrived together with the error event", async () => {
+    const { box, fetchMock } = await createTestBox();
+    fetchMock.mockResolvedValueOnce(
+      mockChunkedResponse(['partial\nevent: error\ndata: {"error":"out of memory"}\n\n']),
+    );
+
+    const run = await box.exec.stream("true");
+    const chunks: ExecStreamChunk[] = [];
+    await expect(async () => {
+      for await (const chunk of run) chunks.push(chunk);
+    }).rejects.toThrow("out of memory");
+
+    expect(chunks).toEqual([{ type: "output", data: "partial\n" }]);
+    expect(run.result).toBe("partial\n");
+    expect(run.status).toBe("failed");
+  });
+
+  it("throws when the stream ends in the middle of the error event", async () => {
+    const { box, fetchMock } = await createTestBox();
+    fetchMock.mockResolvedValueOnce(mockChunkedResponse(["event: error\n", 'data: {"err']));
+
+    await expect(collect(box)).rejects.toThrow("Stream error");
+  });
 });
