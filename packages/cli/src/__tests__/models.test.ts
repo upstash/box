@@ -100,7 +100,7 @@ describe("MODEL_OPTIONS_BY_AGENT", () => {
       "Claude Sonnet 5.6 (Vercel)",
     ],
     [Agent.ClaudeCode, "Neon AI Gateway", NeonModel.Claude_Sonnet_5_6, "Claude Sonnet 5.6 (Neon)"],
-    [Agent.OpenCode, "Neon AI Gateway", NeonModel.Claude_Sonnet_5_6, "Claude Sonnet 5.6 (Neon)"],
+    [Agent.Codex, "Vercel AI Gateway", VercelModel.Claude_Sonnet_5_6, "Claude Sonnet 5.6 (Vercel)"],
     [Agent.OpenCode, "OpenCode — Paid", OpenCodeModel.Zen_Claude_Sonnet_5_6, "Claude Sonnet 5.6"],
     [Agent.OpenCode, "Anthropic", OpenCodeModel.Claude_Sonnet_5_6, "Claude Sonnet 5.6"],
     [Agent.Cursor, "Cursor", CursorModel.Claude_Sonnet_5_6, "Claude Sonnet 5.6"],
@@ -108,6 +108,14 @@ describe("MODEL_OPTIONS_BY_AGENT", () => {
     const group = MODEL_OPTIONS_BY_AGENT[agent].find(({ label }) => label === groupLabel);
 
     expect(group?.options).toContainEqual({ value, label });
+  });
+
+  it("leaves Neon's Sonnet 5.6 out of OpenCode, which cannot read its streamed arrays", () => {
+    const values = MODEL_OPTIONS_BY_AGENT[Agent.OpenCode].flatMap((g) =>
+      g.options.map((o) => o.value),
+    );
+
+    expect(values).not.toContain(NeonModel.Claude_Sonnet_5_6);
   });
 
   it.each([
