@@ -14,7 +14,10 @@ on:
 
 jobs:
   canary:
+    if: github.repository == 'upstash/box'
     runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
     permissions:
       contents: write
 
@@ -40,16 +43,11 @@ jobs:
       - name: Read snapshot version
         id: version
         run: |
-          if [ "${{ inputs.package }}" = "@upstash/box" ]; then
-            PKG_DIR="packages/sdk"
-          elif [ "${{ inputs.package }}" = "@upstash/box-pi" ]; then
-            PKG_DIR="packages/box-pi"
-          else
-            PKG_DIR="packages/cli"
-          fi
-          VERSION=$(node -p "require('./${PKG_DIR}/package.json').version")
+          VERSION=$(pnpm --silent --filter "$PACKAGE" exec node -p "require('./package.json').version")
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           echo "Snapshot version: $VERSION"
+        env:
+          PACKAGE: ${{ inputs.package }}
 
       - name: Generate version files
         run: |
@@ -69,15 +67,41 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Create release metadata
-        run: |
-          jq -n \
-            --arg name "${{ inputs.package }}" \
-            --arg version "${{ steps.version.outputs.version }}" \
-            '{packages: [{name: $name, version: $version}], prerelease: true}' > release-meta.json
+  publish:
+    needs: canary
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      PACKAGE: ${{ inputs.package }}
+      VERSION: ${{ needs.canary.outputs.version }}
 
-      - name: Upload release metadata
-        uses: actions/upload-artifact@v4
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
         with:
-          name: release-meta
-          path: release-meta.json
+          standalone: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Set package version
+        run: pnpm --filter "$PACKAGE" exec npm version "$VERSION" --no-git-tag-version --allow-same-version
+
+      - name: Generate version files
+        run: |
+          node packages/sdk/scripts/gen-version.mjs
+          node packages/cli/scripts/gen-version.mjs
+
+      - run: pnpm build
+
+      - name: Publish
+        run: pnpm --filter "$PACKAGE" publish --tag canary --no-git-checks --access public
+        env:
+          PNPM_CONFIG_PROVENANCE: "true"
