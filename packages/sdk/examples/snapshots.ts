@@ -1,6 +1,6 @@
-import { Box, Agent } from "@upstash/box";
+import { Box, Agent, type BoxConfig } from "@upstash/box";
 
-const config = {
+const config: BoxConfig = {
   apiKey: process.env.UPSTASH_BOX_API_KEY!,
   baseUrl: process.env.UPSTASH_BOX_BASE_URL,
   runtime: "node",
