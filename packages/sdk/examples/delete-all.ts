@@ -1,5 +1,8 @@
 import { Box } from "@upstash/box";
 
+// WARNING: permanently deletes every box the API key can access, in any status,
+// without asking for confirmation.
+
 const boxes = await Box.list({
   apiKey: process.env.UPSTASH_BOX_API_KEY!,
   baseUrl: process.env.UPSTASH_BOX_BASE_URL,
