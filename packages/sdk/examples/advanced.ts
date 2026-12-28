@@ -8,7 +8,7 @@ const box = await Box.create({
   runtime: "python",
   agent: {
     harness: Agent.ClaudeCode,
-    model: "anthropic/claude-opus-4-5",
+    model: "anthropic/claude-opus-5-6",
     apiKey: process.env.CLAUDE_KEY!,
   },
 });

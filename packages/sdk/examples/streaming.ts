@@ -1,6 +1,6 @@
 import { Box, Agent } from "@upstash/box";
 import { readdir } from "node:fs/promises";
-import { z } from "zod";
+import { z } from "zod/v3";
 
 // Screen resumes in parallel.
 // Each box gets one resume, extracts structured data, scores the candidate.

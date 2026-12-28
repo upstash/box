@@ -9,7 +9,7 @@ const box = await Box.create({
   runtime: "node",
   agent: {
     harness: Agent.Codex,
-    model: "openai/gpt-5.2-codex",
+    model: "openai/gpt-6.2-sol",
     apiKey: process.env.OPENAI_API_KEY!,
   },
   git: {

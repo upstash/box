@@ -97,7 +97,7 @@ WORK_DIR = "/workspace/home"
 os.chdir(WORK_DIR)
 
 prompt = read_arg("-p")
-model  = read_arg("--model", "claude-sonnet-4-5-20250929")
+model  = read_arg("--model", "claude-sonnet-5-5")
 session_id = read_arg("--session") or str(uuid.uuid4())
 
 if not prompt:
@@ -234,7 +234,7 @@ const box = await Box.create({
   runtime: "python",
   agent: {
     harness: Agent.Custom,
-    model: "claude-sonnet-4-5-20250929",
+    model: "claude-sonnet-5-5",
     customHarness: {
       command: "python3",
       args: ["/workspace/home/custom-aider-agent.py"],
