@@ -46,6 +46,31 @@ describe("Claude Opus 5.5 model identifiers", () => {
   });
 });
 
+describe("Claude Opus 5.6 and Sonnet 5.6 model identifiers", () => {
+  it.each([
+    ["Claude Code Opus", ClaudeCode.Opus_5_6, "anthropic/claude-opus-5-6"],
+    ["Claude Code Sonnet", ClaudeCode.Sonnet_5_6, "anthropic/claude-sonnet-5-6"],
+    ["OpenRouter Opus", OpenRouterModel.Claude_Opus_5_6, "openrouter/anthropic/claude-opus-5.6"],
+    [
+      "OpenRouter Sonnet",
+      OpenRouterModel.Claude_Sonnet_5_6,
+      "openrouter/anthropic/claude-sonnet-5.6",
+    ],
+    ["Vercel Opus", VercelModel.Claude_Opus_5_6, "vercel/anthropic/claude-opus-5.6"],
+    ["Vercel Sonnet", VercelModel.Claude_Sonnet_5_6, "vercel/anthropic/claude-sonnet-5.6"],
+    ["Neon Opus", NeonModel.Claude_Opus_5_6, "neon/claude-opus-5-6"],
+    ["Neon Sonnet", NeonModel.Claude_Sonnet_5_6, "neon/claude-sonnet-5-6"],
+    ["OpenCode Anthropic Opus", OpenCodeModel.Claude_Opus_5_6, "anthropic/claude-opus-5-6"],
+    ["OpenCode Anthropic Sonnet", OpenCodeModel.Claude_Sonnet_5_6, "anthropic/claude-sonnet-5-6"],
+    ["OpenCode Zen Opus", OpenCodeModel.Zen_Claude_Opus_5_6, "opencode/claude-opus-5-6"],
+    ["OpenCode Zen Sonnet", OpenCodeModel.Zen_Claude_Sonnet_5_6, "opencode/claude-sonnet-5-6"],
+    ["Cursor Opus", CursorModel.Claude_Opus_5_6, "cursor/claude-opus-5-6"],
+    ["Cursor Sonnet", CursorModel.Claude_Sonnet_5_6, "cursor/claude-sonnet-5-6"],
+  ])("uses the %s model id", (_provider, actual, expected) => {
+    expect(actual).toBe(expected);
+  });
+});
+
 describe("Claude Fable 5.2 model identifiers", () => {
   it.each([
     ["Claude Code", ClaudeCode.Fable_5_2, "anthropic/claude-fable-5-2"],

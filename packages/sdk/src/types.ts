@@ -56,9 +56,11 @@ export enum ClaudeCode {
   Opus_4_6 = "anthropic/claude-opus-4-6",
   Opus_4_7 = "anthropic/claude-opus-4-7",
   Opus_4_8 = "anthropic/claude-opus-4-8",
+  Opus_5_6 = "anthropic/claude-opus-5-6",
   Opus_5_5 = "anthropic/claude-opus-5-5",
   Opus_5 = "anthropic/claude-opus-5",
   Sonnet_4_6 = "anthropic/claude-sonnet-4-6",
+  Sonnet_5_6 = "anthropic/claude-sonnet-5-6",
   Sonnet_5_5 = "anthropic/claude-sonnet-5-5",
   Sonnet_5 = "anthropic/claude-sonnet-5",
   Haiku_5_5 = "anthropic/claude-haiku-5-5",
@@ -98,8 +100,10 @@ export enum OpenRouterModel {
   Claude_Fable_5_2 = "openrouter/anthropic/claude-fable-5.2",
   Claude_Fable_5_1 = "openrouter/anthropic/claude-fable-5.1",
   Claude_Fable_5 = "openrouter/anthropic/claude-fable-5",
+  Claude_Opus_5_6 = "openrouter/anthropic/claude-opus-5.6",
   Claude_Opus_5_5 = "openrouter/anthropic/claude-opus-5.5",
   Claude_Opus_5 = "openrouter/anthropic/claude-opus-5",
+  Claude_Sonnet_5_6 = "openrouter/anthropic/claude-sonnet-5.6",
   Claude_Sonnet_5_5 = "openrouter/anthropic/claude-sonnet-5.5",
   Claude_Sonnet_5 = "openrouter/anthropic/claude-sonnet-5",
   Claude_Opus_4_5 = "openrouter/anthropic/claude-opus-4-5",
@@ -129,8 +133,10 @@ export enum VercelModel {
   Claude_Fable_5_2 = "vercel/anthropic/claude-fable-5.2",
   Claude_Fable_5_1 = "vercel/anthropic/claude-fable-5.1",
   Claude_Fable_5 = "vercel/anthropic/claude-fable-5",
+  Claude_Opus_5_6 = "vercel/anthropic/claude-opus-5.6",
   Claude_Opus_5_5 = "vercel/anthropic/claude-opus-5.5",
   Claude_Opus_5 = "vercel/anthropic/claude-opus-5",
+  Claude_Sonnet_5_6 = "vercel/anthropic/claude-sonnet-5.6",
   Claude_Sonnet_5_5 = "vercel/anthropic/claude-sonnet-5.5",
   Claude_Sonnet_5 = "vercel/anthropic/claude-sonnet-5",
   Claude_Opus_4_7 = "vercel/anthropic/claude-opus-4.7",
@@ -177,7 +183,8 @@ export enum VercelModel {
  * reasoning for them on chat completions, which OpenCode needs.
  * Both: `GPT_5_Mini`, `GPT_5_Nano` and `Grok_4_6`.
  * Claude models: Claude Code and OpenCode, never Codex (Neon's Responses API does not
- * serve them). OpenCode-only: `GPT_OSS_120B`, `GPT_OSS_20B` and every other non-OpenAI,
+ * serve them). `Claude_Sonnet_5_6` runs on Claude Code only: OpenCode cannot read the way
+ * Neon streams it. OpenCode-only: `GPT_OSS_120B`, `GPT_OSS_20B` and every other non-OpenAI,
  * non-Claude model except Grok (Neon serves them through chat completions only).
  * Neon credentials are a token plus a per-branch base URL and must be stored via the
  * console or agent-credentials API; use `BoxApiKey.StoredKey`.
@@ -206,6 +213,8 @@ export enum NeonModel {
   GLM_5_2 = "neon/glm-5-2",
   Qwen3_5_122B = "neon/qwen35-122b-a10b",
   Llama_4_Maverick = "neon/llama-4-maverick",
+  Claude_Opus_5_6 = "neon/claude-opus-5-6",
+  Claude_Sonnet_5_6 = "neon/claude-sonnet-5-6",
   Claude_Opus_5_5 = "neon/claude-opus-5-5",
   Claude_Fable_5_1 = "neon/claude-fable-5-1",
   Claude_Opus_5 = "neon/claude-opus-5",
@@ -226,6 +235,8 @@ export enum NeonModel {
  * which Neon serves on its Anthropic Messages API.
  */
 export type NeonClaudeModel =
+  | NeonModel.Claude_Opus_5_6
+  | NeonModel.Claude_Sonnet_5_6
   | NeonModel.Claude_Opus_5_5
   | NeonModel.Claude_Fable_5_1
   | NeonModel.Claude_Opus_5
@@ -248,6 +259,7 @@ export enum OpenCodeModel {
   Claude_Fable_5_2 = "opencode/claude-fable-5-2",
   Claude_Fable_5_1 = "opencode/claude-fable-5-1",
   Claude_Fable_5 = "opencode/claude-fable-5",
+  Claude_Opus_5_6 = "anthropic/claude-opus-5-6",
   Claude_Opus_5_5 = "opencode/claude-opus-5-5",
   Claude_Opus_5 = "opencode/claude-opus-5",
   Claude_Opus_4_5 = "opencode/claude-opus-4-5",
@@ -257,6 +269,7 @@ export enum OpenCodeModel {
   Claude_Sonnet_4 = "opencode/claude-sonnet-4",
   Claude_Sonnet_4_5 = "opencode/claude-sonnet-4-5",
   Claude_Sonnet_4_6 = "opencode/claude-sonnet-4-6",
+  Claude_Sonnet_5_6 = "anthropic/claude-sonnet-5-6",
   Claude_Sonnet_5_5 = "opencode/claude-sonnet-5-5",
   Claude_Sonnet_5 = "opencode/claude-sonnet-5",
   Claude_Haiku_5_5 = "opencode/claude-haiku-5-5",
@@ -291,11 +304,13 @@ export enum OpenCodeModel {
   Zen_Claude_Fable_5_2 = "opencode/claude-fable-5-2",
   Zen_Claude_Fable_5_1 = "opencode/claude-fable-5-1",
   Zen_Claude_Fable_5 = "opencode/claude-fable-5",
+  Zen_Claude_Opus_5_6 = "opencode/claude-opus-5-6",
   Zen_Claude_Opus_5_5 = "opencode/claude-opus-5-5",
   Zen_Claude_Opus_5 = "opencode/claude-opus-5",
   Zen_Claude_Sonnet_4_6 = "opencode/claude-sonnet-4-6",
   Zen_Claude_Sonnet_4_5 = "opencode/claude-sonnet-4-5",
   Zen_Claude_Sonnet_4 = "opencode/claude-sonnet-4",
+  Zen_Claude_Sonnet_5_6 = "opencode/claude-sonnet-5-6",
   Zen_Claude_Sonnet_5_5 = "opencode/claude-sonnet-5-5",
   Zen_Claude_Sonnet_5 = "opencode/claude-sonnet-5",
   Zen_Claude_Haiku_5_5 = "opencode/claude-haiku-5-5",
@@ -332,6 +347,7 @@ export enum CursorModel {
   GPT_5_1_Codex_Mini = "cursor/gpt-5.1-codex-mini",
   GPT_5_Mini = "cursor/gpt-5-mini",
   Claude_Fable_5 = "cursor/claude-fable-5",
+  Claude_Opus_5_6 = "cursor/claude-opus-5-6",
   Claude_Opus_5_5 = "cursor/claude-opus-5-5",
   Claude_Opus_5 = "cursor/claude-opus-5",
   Claude_Opus_4_8 = "cursor/claude-opus-4-8",
@@ -341,6 +357,7 @@ export enum CursorModel {
   Claude_Sonnet_4_6 = "cursor/claude-sonnet-4-6",
   Claude_Sonnet_4_5 = "cursor/claude-sonnet-4-5",
   Claude_Sonnet_4 = "cursor/claude-sonnet-4",
+  Claude_Sonnet_5_6 = "cursor/claude-sonnet-5-6",
   Claude_Sonnet_5_5 = "cursor/claude-sonnet-5-5",
   Claude_Sonnet_5 = "cursor/claude-sonnet-5",
   Claude_Haiku_5_5 = "cursor/claude-haiku-5-5",

@@ -13,7 +13,7 @@ import httpx
 
 from ._version import __version__
 from .errors import BoxError
-from .types import Agent, NetworkPolicy
+from .types import Agent, NeonModel, NetworkPolicy
 
 DEFAULT_BASE_URL = "https://us-east-1.box.upstash.com"
 WORKSPACE = "/workspace/home"
@@ -116,6 +116,9 @@ def infer_default_provider(model: str) -> Agent:
     # explicitly; this is only the default.
     if model.startswith("neon/gpt-") and not model.startswith("neon/gpt-oss-"):
         return Agent.CODEX
+    # Neon can stream Sonnet 5.6 replies as arrays, which OpenCode cannot read.
+    if model == NeonModel.CLAUDE_SONNET_5_6:
+        return Agent.CLAUDE_CODE
     if model.startswith("neon/"):
         return Agent.OPEN_CODE
     if model.startswith("openrouter/"):

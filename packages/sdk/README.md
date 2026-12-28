@@ -394,6 +394,7 @@ The preferred field in agent config is `harness`, and it is required. Deprecated
 | `ClaudeCode.Fable_5_2`  | `anthropic/claude-fable-5-2`  |
 | `ClaudeCode.Fable_5_1`  | `anthropic/claude-fable-5-1`  |
 | `ClaudeCode.Fable_5`    | `anthropic/claude-fable-5`    |
+| `ClaudeCode.Opus_5_6`   | `anthropic/claude-opus-5-6`   |
 | `ClaudeCode.Opus_5_5`   | `anthropic/claude-opus-5-5`   |
 | `ClaudeCode.Opus_5`     | `anthropic/claude-opus-5`     |
 | `ClaudeCode.Opus_4_8`   | `anthropic/claude-opus-4-8`   |
@@ -401,6 +402,7 @@ The preferred field in agent config is `harness`, and it is required. Deprecated
 | `ClaudeCode.Opus_4_5`   | `anthropic/claude-opus-4-5`   |
 | `ClaudeCode.Opus_4_6`   | `anthropic/claude-opus-4-6`   |
 | `ClaudeCode.Sonnet_4_6` | `anthropic/claude-sonnet-4-6` |
+| `ClaudeCode.Sonnet_5_6` | `anthropic/claude-sonnet-5-6` |
 | `ClaudeCode.Sonnet_5_5` | `anthropic/claude-sonnet-5-5` |
 | `ClaudeCode.Sonnet_5`   | `anthropic/claude-sonnet-5`   |
 | `ClaudeCode.Haiku_5_5`  | `anthropic/claude-haiku-5-5`  |
@@ -437,8 +439,10 @@ The preferred field in agent config is `harness`, and it is required. Deprecated
 | `OpenRouterModel.Claude_Fable_5_2`  | `openrouter/anthropic/claude-fable-5.2`  |
 | `OpenRouterModel.Claude_Fable_5_1`  | `openrouter/anthropic/claude-fable-5.1`  |
 | `OpenRouterModel.Claude_Fable_5`    | `openrouter/anthropic/claude-fable-5`    |
+| `OpenRouterModel.Claude_Opus_5_6`   | `openrouter/anthropic/claude-opus-5.6`   |
 | `OpenRouterModel.Claude_Opus_5_5`   | `openrouter/anthropic/claude-opus-5.5`   |
 | `OpenRouterModel.Claude_Opus_5`     | `openrouter/anthropic/claude-opus-5`     |
+| `OpenRouterModel.Claude_Sonnet_5_6` | `openrouter/anthropic/claude-sonnet-5.6` |
 | `OpenRouterModel.Claude_Sonnet_5_5` | `openrouter/anthropic/claude-sonnet-5.5` |
 | `OpenRouterModel.Claude_Sonnet_5`   | `openrouter/anthropic/claude-sonnet-5`   |
 | `OpenRouterModel.Claude_Opus_4_5`   | `openrouter/anthropic/claude-opus-4-5`   |

@@ -13,6 +13,9 @@ All notable changes to `upstash-box` (Python) are documented here.
   integration tests now use ``ClaudeCode.SONNET_5_5``.
 - ``ClaudeCode.OPUS_4_5`` is deprecated: Anthropic retires it on 2027-01-22.
 
+- Add Claude Opus 5.6 and Claude Sonnet 5.6 to `ClaudeCode`, `OpenRouterModel`,
+  `VercelModel`, `NeonModel`, `OpenCodeModel` (Anthropic and Zen) and
+  `CursorModel`. ``neon/claude-sonnet-5-6`` defaults to Claude Code.
 - Add GPT-6.3 Astra, GPT-6.2 Astra and GPT-6.2 Sol to `OpenAICodex`,
   `OpenRouterModel`, `VercelModel` and `OpenCodeModel`, and GPT-6.1 Terra to
   `OpenAICodex`, `OpenRouterModel` and `VercelModel`.

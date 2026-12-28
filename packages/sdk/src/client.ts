@@ -68,6 +68,7 @@ import {
   type BrowserRecordingMarker,
   type BrowserRecordingOptions,
   Agent,
+  NeonModel,
 } from "./types.js";
 import { telemetryHeaders } from "./telemetry.js";
 import { pollDelay } from "./poll.js";
@@ -120,6 +121,8 @@ export function inferDefaultProvider(model: string): Agent {
   // Claude models (Anthropic Messages API), when chosen explicitly; this is only the
   // default.
   if (model.startsWith("neon/gpt-") && !model.startsWith("neon/gpt-oss-")) return Agent.Codex;
+  // Neon can stream Sonnet 5.6 replies as arrays, which OpenCode cannot read.
+  if (model === NeonModel.Claude_Sonnet_5_6) return Agent.ClaudeCode;
   if (model.startsWith("neon/")) return Agent.OpenCode;
   if (model.startsWith("openrouter/")) return Agent.ClaudeCode;
   if (model.startsWith("opencode/")) return Agent.OpenCode;

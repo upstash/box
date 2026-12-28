@@ -1,5 +1,34 @@
 # @upstash/box-cli
 
+## 0.4.4
+
+### Patch Changes
+
+- d1804bf: Add Claude Opus 5.6 and Claude Sonnet 5.6 to `ClaudeCode`, `OpenRouterModel`,
+  `VercelModel`, `NeonModel`, `OpenCodeModel` and `CursorModel`, and to the CLI
+  model picker. `OpenCodeModel.Claude_Opus_5_6` and `Claude_Sonnet_5_6` run on your
+  Anthropic key; the `Zen_` entries use OpenCode Zen. On Neon, Sonnet 5.6 is for
+  Claude Code only for now.
+- 004ed3b: Add GPT-6.3 Astra, GPT-6.2 Astra and GPT-6.2 Sol to `OpenAICodex`,
+  `OpenRouterModel`, `VercelModel` and `OpenCodeModel`, and GPT-6.1 Terra to
+  `OpenAICodex`, `OpenRouterModel` and `VercelModel` (Zen does not serve it).
+  Add Gemini 4 Neon, Carbon and Hydrogen to `OpenRouterModel`, `VercelModel` and
+  `OpenCodeModel` (Zen), and Kimi K3.1 Pro to `OpenCodeModel` (Zen).
+
+  Remove models their providers no longer serve; every run on them already
+  failed: `ClaudeCode.Sonnet_4` and `Sonnet_4_5` (retired by Anthropic on
+  2026-06-15 and 2026-11-30), `OpenRouterModel.Claude_Sonnet_4`, `DeepSeek_R1`,
+  `Gemini_2_5_Pro`, `Gemini_2_5_Flash`, `O3` and `O4_Mini` ("no longer available
+  on OpenRouter"), and `VercelModel.Grok_Build_0_1` (not found on the gateway).
+  `ClaudeCode.Opus_4_5` is marked deprecated: Anthropic retires it on 2027-01-22.
+
+  The CLI model picker reflects both changes, and the examples use
+  `ClaudeCode.Sonnet_5_5`.
+
+- Updated dependencies [d1804bf]
+- Updated dependencies [004ed3b]
+  - @upstash/box@0.8.4
+
 ## 0.4.3
 
 ### Patch Changes
