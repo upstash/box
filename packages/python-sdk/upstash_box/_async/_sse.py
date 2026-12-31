@@ -21,6 +21,7 @@ _ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 _SPINNER_RE = re.compile(r"^[\\|/\-\s]*")
 
 _EXEC_EVENT_PREFIXES = ("event: exit\n", "event: error\n")
+_EXEC_DATA_LINE_RE = re.compile(r"^data:\s*.+\n", re.MULTILINE)
 
 
 async def iter_sse_events(response: httpx.Response) -> AsyncIterator[Tuple[str, str]]:
@@ -120,9 +121,19 @@ async def iter_exec_stream(response: httpx.Response) -> AsyncIterator[ExecStream
     async for value in response.aiter_bytes():
         buffer += decoder.decode(value)
 
+        # The marker and its payload can land in separate network reads. Both
+        # branches yield the raw output before the marker, keep the marker at the
+        # head of the buffer, and wait for the complete payload line: acting on
+        # the marker alone would report exit code 0 for a command that failed,
+        # and a generic message for an error.
         err_idx = buffer.find("event: error\n")
         if err_idx != -1:
-            _raise_exec_error(buffer[err_idx + len("event: error\n") :])
+            if err_idx > 0:
+                yield ExecOutputChunk(data=buffer[:err_idx])
+                buffer = buffer[err_idx:]
+            if _EXEC_DATA_LINE_RE.search(buffer):
+                _raise_exec_error(buffer[len("event: error\n") :])
+            continue
 
         exit_idx = buffer.find("event: exit\n")
         if exit_idx == -1:
@@ -134,7 +145,10 @@ async def iter_exec_stream(response: httpx.Response) -> AsyncIterator[ExecStream
 
         if exit_idx > 0:
             yield ExecOutputChunk(data=buffer[:exit_idx])
-        yield _parse_exit_data(buffer[exit_idx + len("event: exit\n") :])
+            buffer = buffer[exit_idx:]
+        if not _EXEC_DATA_LINE_RE.search(buffer):
+            continue
+        yield _parse_exit_data(buffer[len("event: exit\n") :])
         return
 
     if buffer:

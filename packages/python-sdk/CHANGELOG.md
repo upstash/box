@@ -4,6 +4,12 @@ All notable changes to `upstash-box` (Python) are documented here.
 
 ## Unreleased
 
+- ``exec.stream`` and ``exec.stream_code`` report the real exit code when the
+  exit event reaches the client in more than one network read. They reported
+  exit code 0, so a failed command looked like it had succeeded. Errors sent in
+  the stream keep their message in the same case instead of becoming "Stream
+  error", and the output received before an error is no longer dropped.
+
 - Remove models their providers no longer serve. Every run on them already
   failed: ``ClaudeCode.SONNET_4`` and ``SONNET_4_5`` (retired by Anthropic on
   2026-06-15 and 2026-11-30), ``OpenRouterModel.CLAUDE_SONNET_4``,
